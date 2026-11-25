@@ -16,6 +16,24 @@ draft: false
 Agents make code cheap to produce, but someone still has to understand what the code is for. My hypothesis is that the cheaper code gets, the more valuable it becomes to keep that understanding explicit, in a model that humans, agents, and generators all work from. The loop I am testing is: understand the domain, model it as text, generate what is already decided, build the rest, use it as a customer would, and feed what I learn back into the model.
 
 > This article was dictated on my phone, using an agent as an adversary. I then asked for a full summary, edited in Simplified Technical English. The ideas are mine. The text is AI-edited.
+>
+> **Update (November 2026):** this was a dictated draft. I have since expressed these ideas much more clearly in the following articles:
+>
+> **Spec-Driven Development series**
+>
+> 1. [Spec-Driven Development: Reading Markdown is the bottleneck](/articles/sdd-markdown-is-the-bottleneck/)
+> 2. [Spec Driven Development: From EventStorming to a model your agents can read](/articles/sdd-from-event-storming-to-a-model-your-agents-can-read/)
+> 3. [Spec-Driven Development Two Loops: Model-Driven Human in the Loop](/articles/sdd-two-loops-model-driven-human-in-the-loop/)
+> 4. [Spec-Driven Development Two Loops: Agentic Away from Keyboard Loop](/articles/sdd-two-loops-agentic-away-from-keyboard-loop/)
+> 5. [Domain-Model Spec-driven development: use domain models instead of Markdown](/articles/dm-sdd-domain-model-spec-driven-development/)
+> 6. [You can't design event-driven systems in Markdown specs](/articles/whats-wrong-with-spec-driven-development-and-how-to-fix-it/)
+>
+> **The three pillars of agentic engineering (DM-SDD)**
+>
+> 1. [When code is cheap: the three pillars of agentic engineering](/articles/three-pillars-of-agentic-engineering/)
+> 2. [Three pillars: Domain-Driven Design as Code](/articles/three-pillars-domain-driven-design-as-code/)
+> 3. [Three pillars: Formal Verification in the age of agentic engineering](/articles/three-pillars-formal-verification/)
+> 4. [Three pillars: Behaviour Validation in the age of agentic engineering](/articles/three-pillars-behaviour-validation/)
 
 This is a public statement of a hypothesis about software engineering, and I am writing it so I have a stable place to point to. In six months I want to link here from a talk, another article, GitHub, or a discussion without explaining the whole idea again.
 

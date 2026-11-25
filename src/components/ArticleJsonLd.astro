@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { person, zenwave360 } from '../data/author';
+
+interface Props {
+	entry: CollectionEntry<'articles'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const url = (data.canonical ? new URL(data.canonical) : new URL(Astro.url.pathname, Astro.site)).toString();
+const sameAs = [...(data.sameAs ?? []), ...(data.externalUrl ? [data.externalUrl] : [])];
+
+const article = {
+	'@type': 'BlogPosting',
+	'@id': `${url}#article`,
+	headline: data.title,
+	...(data.summary && { description: data.summary }),
+	datePublished: data.date.toISOString(),
+	...(data.updated && { dateModified: data.updated.toISOString() }),
+	...(data.featuredImage && { image: new URL(data.featuredImage, Astro.site).toString() }),
+	...(data.tags.length && { keywords: data.tags.join(', ') }),
+	inLanguage: data.lang ?? 'en',
+	mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+	url,
+	author: { '@id': person.id },
+	publisher: { '@id': person.id },
+	...(sameAs.length && { sameAs: [...new Set(sameAs)] }),
+};
+
+const graph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': person.id,
+			name: person.name,
+			url: person.url,
+			sameAs: person.sameAs,
+			affiliation: { '@id': zenwave360.id },
+		},
+		{
+			'@type': 'Organization',
+			'@id': zenwave360.id,
+			name: zenwave360.name,
+			url: zenwave360.url,
+			sameAs: zenwave360.sameAs,
+			founder: { '@id': person.id },
+		},
+		article,
+	],
+};
+
+const json = JSON.stringify(graph).replace(/</g, '\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

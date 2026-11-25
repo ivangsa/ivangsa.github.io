@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { disclaimers } from '../../data/disclaimers';
+import ArticleJsonLd from '../../components/ArticleJsonLd.astro';
 
 interface Props {
 	entry: CollectionEntry<'articles'>;
@@ -48,6 +49,7 @@ function getArticleHref(article: CollectionEntry<'articles'>) {
 ---
 
 <BaseLayout title={`${entry.data.title} | Articles`} description={entry.data.summary} canonical={entry.data.canonical}>
+	<ArticleJsonLd slot="head" entry={entry} />
 	<main class="wrapper stack gap-8 detail-page">
 		<a href={backLinkHref} class="back-link">{backLinkText}</a>
 		<header class="stack gap-2">

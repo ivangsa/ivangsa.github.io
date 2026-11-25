@@ -54,6 +54,6 @@ What matters in the context of agentic engineering is that we define and approve
 
 This is the first post of a series, one post per pillar:
 
-- Three pillars: Domain-Driven Design as code (coming next)
-- Three pillars: Formal verification in the age of agentic engineering (coming next)
-- Three pillars: Behaviour Validation (coming next)
+- [Three pillars: Domain-Driven Design as code](/articles/three-pillars-domain-driven-design-as-code/)
+- [Three pillars: Formal verification in the age of agentic engineering](/articles/three-pillars-formal-verification/)
+- [Three pillars: Behaviour Validation in the age of agentic engineering](/articles/three-pillars-behaviour-validation/)
