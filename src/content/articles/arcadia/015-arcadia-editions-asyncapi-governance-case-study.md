@@ -15,7 +15,7 @@ draft: false
 disclaimer: arcadia
 ---
 
-This article is an overview of Arcadia Editions and of the governance process we built around its AsyncAPI files. It is also the companion of the Arcadia Editions case study, which will soon be published on [asyncapi.com](https://www.asyncapi.com/casestudies/arcadia-editions). The case study answers the usual questions about versions, tools and schemas. Here I explain the reasons behind those answers, and each section links to the article or the talk that covers it in depth.
+This article is an overview of Arcadia Editions and of the governance process we built around its AsyncAPI files. It is also the companion of the Arcadia Editions case study, which will soon be published on [asyncapi.com](https://www.asyncapi.com/casestudies/arcadiaeditions). The case study answers the usual questions about versions, tools and schemas. Here I explain the reasons behind those answers, and each section links to the article or the talk that covers it in depth.
 
 ## The user journey
 
@@ -670,4 +670,4 @@ The rule about consumers is a good example of what that means in practice. Nobod
 
 The teams just do their normal work. In 3, 5 or 7 years the contracts and the platform will still describe the same system, and nobody had to make a special effort for it.
 
-The case study with all the technical details is on [asyncapi.com](https://www.asyncapi.com/casestudies/arcadia-editions) *(being published)*, and all the code is in the [arcadia-editions GitHub organization](https://github.com/arcadia-editions).
+The case study with all the technical details is on [asyncapi.com](https://www.asyncapi.com/casestudies/arcadiaeditions) *(being published)*, and all the code is in the [arcadia-editions GitHub organization](https://github.com/arcadia-editions).
