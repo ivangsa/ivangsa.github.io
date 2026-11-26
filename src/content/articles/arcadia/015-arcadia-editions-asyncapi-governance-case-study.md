@@ -13,6 +13,8 @@ featuredImage: assets/articles/arcadia-editions/015-arcadia-editions-asyncapi-go
 featuredImageAlt: "Arcadia Editions: AsyncAPI Governance, the first fully open-source AsyncAPI case study, showing contracts feeding an automated pipeline that produces code, Kafka platform resources and an architecture catalog."
 draft: false
 disclaimer: arcadia
+sameAs:
+  - https://www.linkedin.com/pulse/arcadia-editions-opensource-asyncapi-governance-case-iv%C3%A1n-fggse/
 ---
 
 This article is an overview of Arcadia Editions and of the governance process we built around its AsyncAPI files. It is also the companion of the Arcadia Editions case study, which will soon be published on [asyncapi.com](https://www.asyncapi.com/casestudies/arcadiaeditions). The case study answers the usual questions about versions, tools and schemas. Here I explain the reasons behind those answers, and each section links to the article or the talk that covers it in depth.
