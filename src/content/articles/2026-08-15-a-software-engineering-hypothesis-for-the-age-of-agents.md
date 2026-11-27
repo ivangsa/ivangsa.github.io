@@ -25,10 +25,10 @@ Agents make code cheap to produce, but someone still has to understand what the 
 > 2. [Spec Driven Development: From EventStorming to a model your agents can read](/articles/sdd-from-event-storming-to-a-model-your-agents-can-read/)
 > 3. [Spec-Driven Development Two Loops: Model-Driven Human in the Loop](/articles/sdd-two-loops-model-driven-human-in-the-loop/)
 > 4. [Spec-Driven Development Two Loops: Agentic Away from Keyboard Loop](/articles/sdd-two-loops-agentic-away-from-keyboard-loop/)
-> 5. [Domain-Model Spec-driven development: use domain models instead of Markdown](/articles/dm-sdd-domain-model-spec-driven-development/)
+> 5. [DDD as Code + SDD: use domain models instead of Markdown](/articles/ddd-as-code-sdd-domain-models-instead-of-markdown/)
 > 6. [You can't design event-driven systems in Markdown specs](/articles/whats-wrong-with-spec-driven-development-and-how-to-fix-it/)
 >
-> **The three pillars of agentic engineering (DM-SDD)**
+> **The three pillars of agentic engineering**
 >
 > 1. [When code is cheap: the three pillars of agentic engineering](/articles/three-pillars-of-agentic-engineering/)
 > 2. [Three pillars: Domain-Driven Design as Code](/articles/three-pillars-domain-driven-design-as-code/)

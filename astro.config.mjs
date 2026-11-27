@@ -46,6 +46,9 @@ export default defineConfig({
 	site: 'https://ivangsa.com',
 	output: 'static',
 	integrations: [sitemap()],
+	redirects: {
+		'/articles/dm-sdd-domain-model-spec-driven-development': '/articles/ddd-as-code-sdd-domain-models-instead-of-markdown/',
+	},
 	markdown: {
 		shikiConfig: {
 			langs: [

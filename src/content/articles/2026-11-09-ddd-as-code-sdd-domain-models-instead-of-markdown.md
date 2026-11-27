@@ -1,5 +1,5 @@
 ---
-title: "Domain-Model Spec-driven development: use domain models instead of Markdown"
+title: "DDD as Code + SDD: use domain models instead of Markdown"
 summary: "A specification is a domain-model blueprint, not a Markdown document. Give AI agents models, not Markdown: a spec that humans can read and approve, and agents can validate and follow."
 date: 2026-11-09
 tags:
@@ -25,19 +25,19 @@ Or you ask an LLM to help you write all that Markdown, and then you end up in a 
 
 Now compare Markdown prose to a structured domain model, where you can describe an entire microservice in [about 130 lines](https://github.com/ZenWave360/zenwave-playground/blob/main/examples/order-fulfillment-kotlin/zenwave-model.zdl), in a language and a format that any software engineer, and any coding agent for that matter, can read in one sitting, and then challenge or validate.
 
-This is the idea behind **Domain-Model Spec-Driven Development (DM-SDD)**:
+This is the idea behind **DDD as Code + SDD**:
 
-> In DM-SDD, the spec is a domain model written in concise, structured text languages, each with its own grammar, to describe business flows, bounded contexts and API contracts. It is both compact enough for a human to read and approve, and structured enough for a parser to validate and an agent to cross-reference. And because it is rooted in the building blocks of Domain-Driven Design (aggregates, entities, relationships, commands, domain events...), a coding agent can follow it as a blueprint.
+> In DDD as Code + SDD, the spec is a domain model written in concise, structured text languages, each with its own grammar, to describe business flows, bounded contexts and API contracts. It is both compact enough for a human to read and approve, and structured enough for a parser to validate and an agent to cross-reference. And because it is rooted in the building blocks of Domain-Driven Design (aggregates, entities, relationships, commands, domain events...), a coding agent can follow it as a blueprint.
 
-## What DM-SDD is
+## What DDD as Code + SDD is
 
-DM-SDD is a variant of Spec-Driven Development. The specification is still the unit of work, but what changes is what the specification is made of, replacing Markdown files with structured domain models.
+DDD as Code + SDD is a variant of Spec-Driven Development. The specification is still the unit of work, but what changes is what the specification is made of, replacing Markdown files with structured domain models.
 
-DM-SDD covers the first part of the work: discovering the business and designing the system, with humans in the loop and agents assisting. It ends with an approved baseline of models.
+DDD as Code covers the first part of the work: discovering the business and designing the system, with humans in the loop and agents assisting. It ends with an approved baseline of models.
 
 How you implement that baseline is up to you. It can be any of the existing SDD tools for agentic loops that you and your team feel comfortable with. The main idea is that your implementation loop treats the domain model as the input spec.
 
-If you have been following this blog, DM-SDD is the name for what I have been writing about in the last weeks:
+If you have been following this blog, DDD as Code is the name for what I have been writing about in the last weeks:
 
 - [Markdown is the bottleneck](/articles/sdd-markdown-is-the-bottleneck/)
 - [From Event Storming to a model your agents can read](/articles/sdd-from-event-storming-to-a-model-your-agents-can-read/)
@@ -47,7 +47,7 @@ This article puts it all in one place.
 
 ## The model spec
 
-A model spec in DM-SDD has three levels. Each of them maps to an established practice in software design, from Event Storming sessions to API design, so there is nothing new to learn conceptually, only a new way to write it down:
+A model spec in DDD as Code has three levels. Each of them maps to an established practice in software design, from Event Storming sessions to API design, so there is nothing new to learn conceptually, only a new way to write it down:
 
 - **The flow model** is what the business does across services. It is the result of a process-level Event Storming with business policies as the central building block connecting commands and domain events with their alternative and failure outcomes, not only the happy path.
 - **The domain model** is how one bounded context is built, with the tactical building blocks of Domain-Driven Design: aggregates, entities, value objects, services, commands, domain events and state transitions.
@@ -102,7 +102,7 @@ From these lines we derive the OpenAPI and AsyncAPI contracts, [291 and 303 line
 
 ### What makes a model work as a spec
 
-DM-SDD is not tied to my DSLs. These are the properties I look for in a model language, because each one solves a problem that Markdown prose has:
+DDD as Code is not tied to any particular DSL. These are the properties I look for in a model language, because each one solves a problem that Markdown prose has:
 
 - **Plain text with a grammar and a validator**, so they can be versioned, diffed, edited and validated with no special CASE tools.
 - **Readable as code** by any engineer, so the people who approve it don't need training.
@@ -125,7 +125,7 @@ With a grammar and some examples, your agent can draft the models from your gril
 
 ## Discover and Design
 
-DM-SDD has two stages: Discover and Design.
+DDD as Code has two stages: Discover and Design.
 
 Domain knowledge is more important than ever. With a good grasp of the domain and some agentic help I believe you can go much farther than with deep technical knowledge and no domain knowledge.
 
@@ -158,9 +158,9 @@ Design ends with a **baseline**. You can consider the Design is ready when it is
 
 A task backlog can go with it, ideally sliced vertically and with the happy path first acting as tracer bullet.
 
-![DM-SDD Consumer Design Loop](/assets/articles/sdd/dm-sdd-consumer-design-loop.webp)
+![DDD as Code + SDD: Discover and Design loop ending in a baseline that any implementation loop consumes](/assets/articles/sdd/dm-sdd-consumer-design-loop.webp)
 
-DM-SDD is not about who implements the baseline, or how. My own choice is an [away-from-keyboard agentic loop](/articles/sdd-two-loops-agentic-away-from-keyboard-loop/), with an orchestrator that hands tasks to implementer and reviewer agents. But you can also feed those tasks to [Spec Kit](https://github.com/github/spec-kit), [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) or [Sandcastle](https://www.aihero.dev/sandcastle/branch-strategies), or hand them to a team.
+DDD as Code + SDD is not about who implements the baseline, or how. My own choice is an [away-from-keyboard agentic loop](/articles/sdd-two-loops-agentic-away-from-keyboard-loop/), with an orchestrator that hands tasks to implementer and reviewer agents. But you can also feed those tasks to [OpenSpec](https://github.com/Fission-AI/OpenSpec), [Spec Kit](https://github.com/github/spec-kit), [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) or [Sandcastle](https://www.aihero.dev/sandcastle/branch-strategies), or hand them to a team.
 
 There are just three rules the implementation loop must adhere to:
 
@@ -172,7 +172,7 @@ There is a lot of value in the third rule. A proposal that points at line 121 of
 
 ## Code generation is optional
 
-A model that can be parsed can be turned into code deterministically, but DM-SDD does not depend on it. You can turn models into an implementation deterministically or with agents.
+A model that can be parsed can be turned into code deterministically, but DDD as Code + SDD does not depend on it. You can turn models into an implementation deterministically or with agents.
 
 But a deterministic generator also gives you something else:
 
@@ -186,15 +186,15 @@ I have been using ZDL, the Domain Language, for four years: writing domain model
 
 With agents, the generated code has two roles: it speeds up your agentic implementation, and it gives agents a deterministic structure with your established practices already applied: modules, aggregates, repositories, API adapters, event wiring, test skeletons... And generating it takes seconds and consumes no tokens.
 
-Without a generator for your stack, DM-SDD works the same: the agents write all the code instead of just the last part, and they still receive a structured blueprint based on the building blocks of DDD.
+Without a generator for your stack, DDD as Code works the same: the agents write all the code instead of just the last part, and they still receive a structured blueprint based on the building blocks of DDD.
 
 To be precise about the four years: ZDL has proven to be a production-ready language. The ZFL Flow Language is something I created just this year, and I started testing it end to end on [Arcadia Editions](/articles/arcadia/).
 
-## Where DM-SDD sits
+## Where DDD as Code sits
 
-**Compared with SDD.** SDD made the specification the unit of work. DM-SDD changes what the specification is.
+**Compared with SDD.** SDD made the specification the unit of work. DDD as Code changes what the specification is.
 
-In Birgitta Böckeler's [three levels of SDD](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html), DM-SDD is spec-anchored. The model stays after the feature is built, and every change of intent goes through it first and ends in a new baseline.
+In Birgitta Böckeler's [three levels of SDD](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html), DDD as Code + SDD is spec-anchored. The model stays after the feature is built, and every change of intent goes through it first and ends in a new baseline.
 
 Some parts are closer to spec-as-source if you use ZenWave SDK as a code generator for AsyncAPI. But the rest of the generated source code can be edited by the team, even though the recommended workflow is to regenerate some parts, like service interfaces and aggregates, from the model every time it changes.
 
@@ -202,7 +202,7 @@ So it is a variant of SDD and it can sit in front of the existing SDD tools.
 
 **Compared with MDA.** At first this may look like MDA again. The difference is who reads the model.
 
-In MDA the reader is a transformer, so the model has to be complete enough to generate code from it, and every gap breaks the pipeline. In DM-SDD the readers are a human who approves the model and an agent who implements it. Both can work with a model that is incomplete: the agent fills in what the model leaves open, and when it can't, it stops and sends a proposal back (rule 3 above).
+In MDA the reader is a transformer, so the model has to be complete enough to generate code from it, and every gap breaks the pipeline. In DDD as Code + SDD the readers are a human who approves the model and an agent who implements it. Both can work with a model that is incomplete: the agent fills in what the model leaves open, and when it can't, it stops and sends a proposal back (rule 3 above).
 
 And there is a second difference, which I think explains why MDA fell short. An MDA tool can understand structure, but it cannot understand semantics. For instance, take a command called `reserveStock`: with MDA you can generate a method, a class, an API endpoint, a database call... It can generate the structure, but it can never understand what reserving stock means, so it can never give you the concrete implementation. LLMs can. The model provides the lexicon and the structure, and the LLM fills in the semantics.
 
@@ -230,12 +230,12 @@ I have only used this on enterprise backends: DDD, event-driven systems and Spri
 - **[JHipster JDL](https://www.jhipster.tech/jdl/)**, by Julien Dubois and the JHipster team. A domain language for entities and relationships that generates full applications. ZDL is heavily influenced by it.
 - **[Miragon's Event Storming Modeler](https://github.com/Miragon/modeler-suite).** A plain-text `.storm` format for Event Storming boards. A good discovery format at the flow level, without a derivation chain into the domain.
 - **[MAGE, Model-Based Agentic Software Engineering](https://arxiv.org/abs/2608.25174)** (Davis et al., 2026). The same diagnosis, focused on giving settled obligations authority through constraints, validators and gates.
-- **[AHASE, AI-hyper-agile software engineering](https://doi.org/10.1007/s10270-026-01362-0)** (Chechik, Combemale, Gray and Rumpe, SoSyM 2026). Names the emerging class of model-centric, AI-enabled development approaches. DM-SDD is one concrete instance of it.
+- **[AHASE, AI-hyper-agile software engineering](https://doi.org/10.1007/s10270-026-01362-0)** (Chechik, Combemale, Gray and Rumpe, SoSyM 2026). Names the emerging class of model-centric, AI-enabled development approaches. DDD as Code is one concrete instance of it.
 - **[Spec-Driven Development for Agentic Software Engineering](https://arxiv.org/abs/2609.00252)** (Diaz et al., 2026). Specs as contracts between humans and agents.
 
 ## The reference implementation
 
-DM-SDD is a method around Domain Models being the center of the specification. ZenWave is just one implementation.
+DDD as Code is a method around Domain Models being the center of the specification. ZenWave is just one implementation.
 
 Everything in this article is open source (MIT) under [ZenWave](https://www.zenwave360.io/):
 

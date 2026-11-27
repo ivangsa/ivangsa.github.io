@@ -223,6 +223,6 @@ And, more importantly, such a spec only works if a human can read it and approve
 
 For systems whose behavior lives between modules, event-driven or not, I don't believe this can be done in Markdown. It needs a document small and structured enough to be read, where humans keep making the design decisions: a domain-model blueprint.
 
-I call this approach Domain-Model Spec-Driven Development (DM-SDD), and I wrote about it [here](/articles/dm-sdd-domain-model-spec-driven-development/).
+I call this approach DDD as Code + SDD, and I wrote about it [here](/articles/ddd-as-code-sdd-domain-models-instead-of-markdown/).
 
 How do you review your specs today?

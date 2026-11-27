@@ -14,8 +14,6 @@ readingTime: "5 min read"
 draft: false
 ---
 
-> This is one consumer loop for a [Domain-Model Spec-Driven Development (DM-SDD)](/articles/dm-sdd-domain-model-spec-driven-development/) baseline; any SDD loop that takes domain models as its spec can take its place.
-
 This is the second half of [Spec-Driven Development Two Loops](/articles/sdd-two-loops-model-driven-human-in-the-loop/). The first half ended at hand over from the human to the agentic loop.
 
 ## The agent loop starting point
@@ -30,7 +28,7 @@ The handover artifacts the orchestrator receives are:
 - Task board.
 - Generated code, if there is a generator for this stack.
 
-ZFL and ZDL are structured models that read familiar to any technical person, and can be understood by LLMs based on their semantics. This is where we avoid most of the Markdown prose typical of SDD.
+ZFL and ZDL are structured models that read familiar to any technical person, and can be understood by LLMs based on their semantics, they are [DDD as Code](/articles/ddd-as-code-sdd-domain-models-instead-of-markdown/). This is where we avoid most of the Markdown prose typical of SDD.
 
 ![Orchestrator loop: task, route, implement, review, integrate and repeat](/assets/articles/sdd/two-loops-afk-orchestrator-cycle.png)
 

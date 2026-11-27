@@ -49,7 +49,7 @@ The challenge is to convery them in a format both humans and agents can understa
 
 ![Paper blueprints of Domain-Driven Design: an Event Storming board, a state machine and a class diagram stacked on a table](/assets/articles/sdd/ddd-blueprint-stack.webp)
 
-That is the idea behind **DDD as Code**: a text format that reads as code for any experienced software engineer, and that agents can also read and write. As I wrote in [DM-SDD](/articles/dm-sdd-domain-model-spec-driven-development/#what-makes-a-model-work-as-a-spec), such a language needs:
+That is the idea behind **DDD as Code**: a text format that reads as code for any experienced software engineer, and that agents can also read and write. As I wrote in [DDD as Code](/articles/ddd-as-code-sdd-domain-models-instead-of-markdown/#what-makes-a-model-work-as-a-spec), such a language needs:
 
 - plain text with a grammar and a validator
 - readable as code

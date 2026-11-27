@@ -14,8 +14,6 @@ readingTime: "5 min read"
 draft: false
 ---
 
-> This loop now has a name: [Domain-Model Spec-Driven Development (DM-SDD)](/articles/dm-sdd-domain-model-spec-driven-development/). This article is DM-SDD in practice.
-
 In the [first article](/articles/sdd-markdown-is-the-bottleneck/) of this series I wrote that I cannot read Markdown at the speed an LLM writes it, and that when I don't read everything, decisions slip into the implementation as if I had already approved them. In the [second one](/articles/sdd-from-event-storming-to-a-model-your-agents-can-read/) I wrote that designing one bounded context at a time is not enough anymore, because agentic loops need a big design upfront.
 
 This article is about how to create Model-Driven specifications humans can read and validate, while leveraging AI agents to help you with the task.
@@ -24,7 +22,7 @@ This article is about how to create Model-Driven specifications humans can read 
 
 There are two main loops in this proposed workflow:
 
-- **Human in the Loop (HITL)** loop. This is about applying time-proven Domain-Driven Design techniques to discover and then capture those findings in compact and developer-friendly DSLs like [ZFL Flow Language](https://www.zenwave360.io/docs/event-driven-design/zenwave-flow-language/) to express process-level event storming sessions and [ZDL Domain Language](https://www.zenwave360.io/docs/event-driven-design/zenwave-domain-language/) for modeling a service or bounded context.
+- **Human in the Loop (HITL)** loop. This is about applying time-proven Domain-Driven Design techniques to discover and then capture those findings in compact and developer-friendly DSLs like [ZFL Flow Language](https://www.zenwave360.io/docs/event-driven-design/zenwave-flow-language/) to express process-level event storming sessions and [ZDL Domain Language](https://www.zenwave360.io/docs/event-driven-design/zenwave-domain-language/) for modeling a service or bounded context. We call this way of modeling [DDD as Code](/articles/ddd-as-code-sdd-domain-models-instead-of-markdown/) and this article is about DDD as Code in practice.
 
 - **Away From Keyboard (AFK)** loop. Agents split those models into a backlog of tasks, and as soon as I verify and approve that backlog, an orchestrator agent can start this second loop autonomously.
 
