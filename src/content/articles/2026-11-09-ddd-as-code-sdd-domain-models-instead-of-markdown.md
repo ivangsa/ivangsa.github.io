@@ -8,7 +8,7 @@ tags:
   - ddd
   - ai
 featured: true
-featuredImage: assets/articles/sdd/dm-sdd-featured-text.webp
+featuredImage: assets/articles/sdd/ddd-as-code_sdd-featured.webp
 featuredImageAlt: "Give agents models, not Markdown: a towering stack of Markdown pages next to a compact domain model that a person and a coding agent read as a blueprint"
 readingTime: "9 min read"
 lang: en
