@@ -221,6 +221,22 @@ pre.astro-code.has-highlighted .line.highlighted {
 	animation: code-step-in 0.25s ease;
 }
 
+.table-full {
+	overflow-x: auto;
+}
+
+.table-full table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.table-full :is(th, td) {
+	padding: 0.5rem 0.75rem;
+	border: 1px dashed currentColor;
+	text-align: left;
+	vertical-align: top;
+}
+
 .steps img {
 	display: block;
 	max-width: 100%;

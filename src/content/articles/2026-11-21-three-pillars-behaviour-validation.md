@@ -1,7 +1,7 @@
 ---
 title: "Three pillars: Behaviour Validation in the age of agentic engineering"
-summary: "Unit and contract tests validate the pieces, not the business process. When an agent writes the behaviour, the code and the tests, we validate consistency, not correctness. How to shift behaviour validation left, before the agentic loop starts: Specification by Example, Acceptance TDD, property-based testing and validation in production."
-date: 2026-11-21
+summary: "As the cost of producing software approaches zero, the challenge is defining the oracle before the implementation starts. This post is about shifting behaviour validation left, before the agentic loop starts, so that verifying the output doesn't become the new human bottleneck."
+date: 2026-11-26
 tags:
   - zenwave
   - architecture
@@ -18,225 +18,194 @@ featured: false
 
 This is the third pillar of [the three pillars of agentic engineering](/articles/three-pillars-of-agentic-engineering/): validating the result.
 
-Validating the behaviour of a business process is particularly difficult when it spans multiple services, each with its own data, interfaces and transactional boundaries.
+The objective of Behaviour Validation as a pillar of agentic engineering is to **shift this responsibility left**, into the specification process, before the automated agentic development loop starts.
 
-Unit tests validate individual business rules. Contract tests validate the boundaries between components. Neither necessarily validates the outcome of the business process as a whole.
+The premise of agentic engineering is to prepare the conditions for autonomy upfront: once the agentic loop starts, the agent should be able to work without a human checking every step. Part of those conditions is the specification of what to build. The other part, often overlooked, is how we will know it was built correctly.
 
-In agentic development, there is an additional problem. When the same agent determines the expected behaviour, implements it and generates the tests, we risk validating the consistency of the implementation rather than its correctness.
+That definition of correctness is called **The Oracle** and has to be in place before the agentic loop starts. If the implementer writes the tests and the code from the same specification, we risk validating the consistency of the implementation rather than its correctness
 
-This is the *test oracle problem*: how do we determine whether the observed behaviour of a system is correct, independently of its implementation?
+Using two independent processes, one for writing the tests and another for writing the implementation, both derived from the same spec, can help. The test writer does not see the code, so it cannot simply record what the code does. But it is not enough. An agent is still deciding what the expected outcome is, and it does not remove the need for a human eviewing every generated test. It just moves the human bottleneck to the verficication processs, which is what we are trying to avoid.
 
-The objective of Behaviour Validation as a pillar of agentic engineering is to shift this responsibility left, into the specification process, before the automated agentic development loop starts.
 
-![Behaviour Validation: a worker builds the validation gate from the specification, and the same gate checks the output of the agent at the end of the line.](/assets/articles/sdd/three-pillars-behaviour-validation-featured.webp)
+This is **the test oracle problem**: how do we determine whether the observed behaviour of a system is correct, independently of its implementation? And with agents, if we want to run long autonomous loops, we need that answer before the implementation starts.
+
+As the cost of producing software approaches zero, the challenge is defining the oracle before the implementation starts, so its validation can run without a human in the loop.
+
+## The Verification Contract
+
+The Verification Contract is a term coined by Sion and April in [Who Verifies the Builder?](https://arxiv.org/abs/2610.28667) (2026), as a contract "stating what must be demonstrated before release".
+
+As Sion and April define it, a Verification Contract is:
+
+- a list of **falsifiable guarantees** per requirement
+- written in natural language, and approved by a human
+- stating **which techniques and evidence** are required to support each guarantee
+
+It defines what must be demonstrated before release, the evidence required, and the techniques to gather that evidence and assemble an Assurance Report.
+
+Sion and April separate an assurance plane from a build plane. In Phase A, a verifier receives the specification and the approved contract, but not the implementation, and produces executable properties, invariants, forbidden scenarios and example-based acceptance tests for each guarantee. These are frozen before Phase B starts. I call this product of Phase A the **Executable Verification Contract**. In Phase B, with the implementation visible, techniques like mutation testing and fuzzing gather the rest of the evidence.
+
+![Assurance plane and build plane, from Sion and April (2026), Fig. 1](/assets/articles/who-verifies-the-builder-assurance-build-planes.png)
+*Source: Sion and April, [Who Verifies the Builder?](https://arxiv.org/abs/2610.28667) (2026), Fig. 1 (redrawn).*
+
+In the two loops:
+
+- The Verification Contract and the Executable Verification Contract belong to the human in the loop, or to a small loop just before the agentic loop. Phase A is human work, assisted by AI. Ambiguities found while writing the Executable Verification Contract are closed in the specification, with the human present.
+- Phase B runs inside the away-from-keyboard loop, which ends with the Assurance Report.
+- The Assurance Report points to each guarantee in the Verification Contract, and the Verification Contract points to the requirements, the domain model and the ADRs. The human release decision is taken on that report.
+
+The chain is: requirements and specification → Verification Contract (what must be demonstrated) → Executable Verification Contract (how it is checked, frozen) → Assurance Report (the evidence).
+
+Changes to the Verification Contract or the Executable Verification Contract go back to the specification and to human review, never through the implementing agent.
+
+![Human in the loop, baseline and away-from-keyboard loop: the Verification Contract and the Executable Verification Contract are produced in the human in the loop, frozen in an approved baseline, and used read-only by the agents, whose Phase B produces the Assurance Report](/assets/articles/behaviour-validation-hitl-baseline-afk.webp)
 
 ## The problem with environments and test data
 
 Validating a business process requires four elements:
 
 - An execution environment.
-- A known initial state.
-- A set of inputs or operations.
-- A definition of the expected observable behaviour.
+- A known initial state (*given*).
+- A set of inputs or operations (*when*).
+- A definition of the expected observable behaviour (*then*, the oracle).
 
 Establishing the initial state is particularly challenging in distributed systems, where the state of a business process is spread across multiple services and databases.
 
-There are two common approaches.
+Validating business processes across distributed systems has always been challenging. When implementation took weeks, there was time to prepare environments and find suitable test data. Agents work in hours, on their own and in parallel. Nobody is there to hand them a test account, and their test runs can collide with each other.
 
-**Controlled environments and test data.** We prepare the initial state for each scenario and reset it between executions. This requires fixtures, input payloads and assertions, all of which have some dependency on the implementation: database schemas, API contracts and mechanisms for observing the results.
+There are two separate decisions here: what kind of environment we run on, and where the initial state comes from.
 
-Generating these artefacts with an agent is relatively inexpensive. However, if their expected values are derived from the implementation rather than from an independent specification, they provide limited evidence of correctness.
+The environment can be **ephemeral**, created for each run and thrown away afterwards, or **shared**, like a staging or production environment that lives on between runs.
 
-**Production-like environments with existing data.** Instead of preparing fixtures, we either execute a sequence of business operations to reach the required state or search the existing data for entities already in that state.
+The initial state can come from three places:
 
-The first approach requires additional orchestration and validation of intermediate results. The second makes reproducibility difficult and depends on the availability of suitable data.
+- **Inserted.** We load fixtures directly into the databases. It is fast and reproducible, but it bypasses the system's own rules, so we can end up testing states the system could never reach. And keeping inserted data consistent across several services is fragile.
+- **Built.** We execute the business operations needed to reach the state: create the order, authorise the payment, reserve the stock. Every state is reachable by construction, but it is slower, and every step in the chain is one more thing that can fail before the test even starts.
+- **Searched.** In a shared environment, we look for entities already in the state we need. It is the most realistic, but it is hard to reproduce and depends on suitable data existing. The specification also has to say not only what we are looking for, but how to find it.
 
-There is no generic solution to environment and test data management. However, we can separate behaviour validation into three problems:
+<div class="table-full">
 
-- Defining and agreeing on the expected behaviour.
-- Making that agreement executable and enforcing it during implementation.
-- Exploring scenarios beyond those explicitly specified.
+| Initial state | Ephemeral environment | Shared environment |
+|---|---|---|
+| Inserted | Common, risk of unreachable states | Fragile, runs collide with each other |
+| Built | Reachable states, slower | Viable with unique IDs per run |
+| Searched | Not applicable | Realistic, hard to reproduce |
 
-There are established engineering practices that address each of these problems.
+</div>
 
-## Specification by Example
+Whichever combination we choose, every scenario has three parts to specify:
+
+- The *given*: inserted, built or searched.
+- The *when*: inputs depend on the given and have to be parametrised. IDs and dates especially, so runs do not collide and time-dependent rules can be tested.
+- The *then*: the oracle.
+
+The given and the when are an engineering problem. Agents are good at generating fixtures, setup sequences and test infrastructure. The then is different: if the expected values are derived from the implementation rather than from an independent specification, the test provides little evidence of correctness.
+
+The given and the when can be delegated. The then cannot. It is the Executable Verification Contract, defined before the agentic loop starts, which agents can run without deciding what the correct result is.
+
+## The Executable Verification Contract
+
+The Executable Verification Contract combines two techniques:
+
+- **Examples**, from Specification by Example: given / when / then with concrete data. The then is an expected value.
+- **Invariants**, from property-based testing: properties that must hold for any input or sequence of operations. The then is a property.
+
+For business processes across distributed systems, each example also needs a concrete given and when: how the initial state is inserted, built or found, and which inputs are parametrised.
+
+### Examples: Specification by Example
 
 Specification by Example uses concrete scenarios to establish a shared understanding of expected business behaviour between domain experts and engineers.
 
-Each example defines:
-
-- The initial state of the system.
-- An operation or sequence of operations.
-- The expected observable outcomes.
-
 For an order cancellation process, a set of examples might look like this:
 
-| Initial state | Operation | Expected outcome |
+| Initial state (*given*) | Operation (*when*) | Expected outcome (*then*) |
 |---|---|---|
 | Paid order, stock reserved | Cancel order | Full refund, stock released |
 | Payment authorised but not captured | Cancel order | Authorisation voided, stock released |
 | Order already shipped | Cancel order | Cancellation rejected |
 | Order already cancelled | Repeat cancellation | No additional refund or stock release |
 
-These examples can be defined at the domain level, independently of the implementation details required to execute them.
+These examples are defined at the domain level, independently of the implementation details required to execute them.
 
-Where API and event contracts are already part of the specification, examples can also be expressed directly as structured data: API requests, incoming messages, expected outgoing messages and expected observable state changes.
+Where API and event contracts are already part of the specification, examples can also be expressed as structured data: API requests, incoming messages, expected outgoing messages and expected observable state changes. This separates the domain-specific examples from a generic execution infrastructure that talks to HTTP APIs, message brokers and, where necessary, databases. The format itself (Gherkin, YAML, a DSL) is secondary.
 
-This opens the possibility of separating the domain-specific examples from a generic execution infrastructure that interacts with HTTP APIs, message brokers and, where necessary, databases.
+Agents can propose scenarios and identify missing cases. Domain experts or authorised reviewers decide the expected outcomes. The expected outcome must come from the specification, not from executing the implementation and recording its results.
 
-The choice of format is secondary. Gherkin, structured YAML or JSON, domain-specific languages and well-structured acceptance tests are all possible representations.
+### Invariants: property-based testing
 
-The important characteristics in an agentic development process are:
+Examples are limited to the scenarios someone thought of. Property-based testing complements them with properties that must hold across a range of inputs, states and sequences of operations.
 
-- Examples are defined and reviewed before implementation.
-- Agents can propose scenarios and identify missing cases.
-- Domain experts or authorised reviewers determine the expected outcomes.
-- Approved examples are versioned and protected from unreviewed modifications.
-
-The expected outcome must come from the specification, not from executing the implementation and recording its results.
-
-An open problem is how to make the review process effective, ensuring that reviewers understand the behaviour they are approving and that their approval corresponds to an identifiable version of the specification.
-
-## Acceptance Test-Driven Development
-
-Acceptance Test-Driven Development (ATDD) turns the agreed business behaviour into executable acceptance criteria before implementation.
-
-Acceptance tests constitute the outer development loop. Within that loop, developers or agents can use conventional TDD cycles to implement individual components.
-
-The acceptance suite should cover the relevant branches of the business process, including alternative flows, rejection scenarios and failure conditions.
-
-In an agentic development workflow:
-
-1. Define and approve the expected business behaviour.
-2. Generate the executable acceptance tests and the necessary test infrastructure.
-3. Establish that the tests fail for the expected reasons before implementing the missing behaviour.
-4. Establish a versioned validation baseline.
-5. Allow the autonomous agentic loop to implement and iterate against that baseline.
-6. Require successful validation before integrating the implementation.
-
-The acceptance criteria must remain outside the control of the implementing agent. Changes to expected behaviour should go through a separate specification review process.
-
-This does not mean that humans need to write the test implementation, fixtures or adapters manually. Agents can generate these artefacts from the approved specification. The distinction is between implementing a validation mechanism and deciding what constitutes a correct result.
-
-### Validating the validation
-
-An acceptance test passing does not necessarily demonstrate that it would detect a violation of the business rule it is intended to protect.
-
-Mutation testing and deliberate fault injection can provide additional evidence.
-
-For example, we can introduce specific defects into an order cancellation implementation:
-
-- Omit the refund.
-- Release the reserved stock twice.
-- Allow cancellation after shipment.
-- Process a duplicate cancellation as a new operation.
-
-The corresponding acceptance tests should detect these defects.
-
-This validates not only the assertions but also the infrastructure connecting the initial state, the execution of the operation and the observation of its results.
-
-The approved specification and acceptance suite can be protected through repository permissions, isolated validation environments and mandatory CI checks. The agent can execute the validation but cannot silently weaken it.
-
-This is the validation gate that needs to be established before the autonomous implementation loop.
-
-## Property-based testing
-
-Specification by Example and ATDD are limited by the scenarios explicitly identified during specification.
-
-Property-based testing complements these techniques by defining properties that must hold across a range of inputs, states and sequences of operations.
-
-At the business process level, these properties can be derived from domain invariants:
+At the business process level, these properties come from domain invariants:
 
 - Available stock must never become negative.
 - The total refunded amount must never exceed the captured payment amount.
 - Repeated processing of the same cancellation must not produce additional refunds.
 - Paid orders must eventually be shipped or refunded within the agreed business constraints.
 
-Unlike example-based testing, property-based testing does not require an explicit expected result for every generated input. It requires a property against which the observed result can be evaluated.
+An invariant does not need an expected result for every input. It needs a property against which the observed result can be evaluated.
 
-### Stateful property-based testing
+Stateful property-based testing is particularly relevant to business processes. The framework generates sequences of business operations (create orders, reserve inventory, capture payments, cancel, deliver duplicate messages) and checks the invariants along the way. When a violation is found, shrinking reduces the sequence to a minimal counterexample.
 
-Stateful property-based testing is particularly relevant to business processes.
+This also partially addresses the *given* problem: instead of inserting fixtures for every intermediate state, the system reaches those states through its own operations. It still needs a controlled initial environment and reliable observation of results, and sequential generation does not exercise race conditions or message reordering on its own.
 
-Instead of generating isolated input values, the testing framework generates sequences of business operations that drive the system through different states.
+Each property should be traceable to an approved business rule. The same invariants can be checked against the model with [Formal Verification](/articles/three-pillars-formal-verification/), against the implementation with property-based tests, and later against production.
 
-For example:
+## Freezing the Executable Verification Contract before the loop
 
-- Create orders.
-- Reserve inventory.
-- Authorise and capture payments.
-- Cancel orders.
-- Deliver duplicate messages.
-- Process refunds.
+Acceptance Test-Driven Development (ATDD) turns the Verification Contract into an Executable Verification Contract before implementation. Acceptance tests are the outer loop; inside it, agents can use conventional TDD cycles for individual components.
 
-The framework evaluates the applicable properties throughout or after the execution of these sequences.
+In an agentic development workflow:
 
-When a violation is detected, shrinking can reduce the generated sequence to a smaller counterexample that reproduces the failure.
+1. Define and approve the Verification Contract.
+2. Generate the Executable Verification Contract (acceptance tests, properties) and the necessary test infrastructure.
+3. Establish that the tests fail for the expected reasons.
+4. Freeze the Executable Verification Contract as part of a versioned validation baseline.
+5. Let the autonomous loop implement and iterate against that baseline.
+6. Require successful validation before integrating the implementation.
 
-This approach partially addresses the test data problem. Rather than preparing database fixtures for every possible intermediate state, the system reaches those states through its own operations.
+Steps 1 to 4 happen before the agentic loop. Steps 5 and 6 happen away from keyboard.
 
-It still requires a controlled initial environment, mechanisms for resetting state, valid operation generators and reliable observation of results.
+This does not mean humans write the tests, fixtures or adapters. Agents can generate them from the approved contract. The distinction is between implementing a validation mechanism and deciding what counts as a correct result.
 
-Concurrency and distributed failure scenarios also require explicit attention. Generating sequential operations does not automatically exercise race conditions, overlapping transactions, message reordering or partial failures.
+The Executable Verification Contract must remain outside the control of the implementing agent. They can be protected through repository permissions, isolated validation environments and mandatory CI checks. The agent can run the validation but cannot silently weaken it.
 
-For reproducibility, failing sequences, random seeds and relevant execution conditions should be captured.
+## Trusting the tests without reviewing each one
 
-### Independent property definitions
+If agents generate the tests, we are back to the problem from the introduction: someone has to check that the tests really enforce the contract, and a human reviewing every generated test is the bottleneck we are trying to avoid.
 
-Properties should be derived from the agreed domain rules rather than inferred from the implementation.
+A passing test does not show that it would detect a violation of the rule it protects. Mutation testing and deliberate fault injection can. For the order cancellation, we introduce specific defects:
 
-One possible approach is to use a separate agent to generate property-based tests from the specification, without access to the implementation being validated.
+- Omit the refund.
+- Release the reserved stock twice.
+- Allow cancellation after shipment.
+- Process a duplicate cancellation as a new operation.
 
-Each property should be traceable to an approved business rule or invariant.
+The acceptance tests should catch every one of them. This checks the assertions, and also the infrastructure connecting the initial state, the operation and the observation of the result.
 
-Using separate agents does not guarantee independence, but restricting their inputs and responsibilities reduces the risk of reproducing implementation assumptions in the validation.
+The human reviews the Verification Contract. Mutation testing provides the evidence that the Executable Verification Contract enforces it.
 
-There is also a connection with [Formal Verification](/articles/three-pillars-formal-verification/). Properties verified against a formal model can, where applicable, be translated into executable properties against the running implementation.
+## Production as feedback
 
-Formal verification explores the correctness of the model. Property-based testing provides empirical evidence about the behaviour of its implementation.
+Pre-production validation cannot reproduce production data, traffic, history and failures. The invariants in the Executable Verification Contract can keep running there, through reconciliation jobs, event stream processing or business-level monitoring:
 
-## Testing in production
-
-Pre-production validation has inherent limitations. Test environments cannot fully reproduce production data, traffic patterns, operational history, integrations and failure conditions.
-
-Production provides an additional source of evidence about the correctness of business behaviour.
-
-Some of the invariants defined during specification can be continuously evaluated against production data.
-
-For example:
-
-- Orders paid more than an agreed number of hours ago without shipment or refund.
 - Payments with a total refunded amount greater than the captured amount.
-- Cancelled orders with inventory reservations that have not been released.
-- Business processes that remain in intermediate states beyond their expected completion time.
+- Cancelled orders with inventory reservations that were never released.
+- Business processes stuck in intermediate states beyond their expected completion time.
 
-These validations can be implemented through reconciliation jobs, event stream processing, database queries or business-level monitoring.
+Production validation does not replace the Executable Verification Contract. Its violations feed back into the Verification Contract and the Executable Verification Contract as new guarantees, examples, invariants or regression scenarios.
 
-Other complementary techniques include synthetic transactions, canary deployments, progressive rollouts and shadow traffic.
+## Open problems
 
-Their applicability depends on the ability to isolate side effects, protect customer data, prevent unintended financial transactions and stop or roll back faulty behaviour.
+The objective is not to write all the tests by hand before implementation. It is to have an independent definition of correctness, and the mechanisms to check it, before delegating implementation to an autonomous loop.
 
-Production validation does not replace pre-production validation. It provides evidence under conditions that cannot be fully anticipated or reproduced during development.
-
-Violations detected in production can also be incorporated into the specification as additional examples, invariants or regression scenarios.
-
-## Shifting behaviour validation left
-
-Specification by Example, Acceptance TDD and Property-based Testing address different aspects of the same problem.
-
-| Technique | Responsibility |
+| Technique | Role |
 |---|---|
-| Specification by Example | Establish the expected business behaviour. |
-| Acceptance TDD | Make the agreed behaviour executable and enforce it during implementation. |
-| Property-based Testing | Explore states and scenarios beyond the explicitly specified examples. |
-| Production validation | Detect violations under real operational conditions. |
+| Specification by Example | Examples in the Executable Verification Contract: the expected outcome for concrete scenarios. |
+| Property-based Testing | Invariants in the Executable Verification Contract: properties that hold beyond the examples. |
+| Acceptance TDD | Turns the Verification Contract into a frozen Executable Verification Contract before the loop. |
+| Mutation testing | Evidence that the Executable Verification Contract enforces the Verification Contract. |
+| Production validation | Feeds new guarantees, examples and invariants back before the next loop. |
 
-The objective is not necessarily to write all the tests manually before implementation. It is to establish an independent definition of correctness and the mechanisms required to validate it before delegating implementation to an autonomous agentic loop.
-
-The specification, examples and properties constitute the validation baseline. Agents can generate the execution infrastructure and iterate on the implementation against that baseline.
-
-Changes to the baseline remain part of the human-in-the-loop specification process.
-
-The practical problems of environment management, test data generation and state observability remain. Their solutions will depend on the architecture and characteristics of each system.
+Two problems remain open. The first is how to write the oracle when the result cannot be observed through an API response or an emitted event, and the assertion needs to know the implementation. The second is how to make the review effective, so that approving the Verification Contract means understanding it, and the approval corresponds to an identifiable version of the specification. Their solutions will depend on the architecture of each system.
 
 What should remain constant is the independence of the test oracle from the implementation it validates.
