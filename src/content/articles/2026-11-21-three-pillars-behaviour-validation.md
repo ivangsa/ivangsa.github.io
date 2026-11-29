@@ -43,33 +43,54 @@ As Sion and April define it, a Verification Contract is:
 
 It defines what must be demonstrated before release, the evidence required, and the techniques to gather that evidence and assemble an Assurance Report.
 
-Sion and April separate an assurance plane from a build plane. In Phase A, a verifier receives the specification and the approved contract, but not the implementation, and produces executable properties, invariants, forbidden scenarios and example-based acceptance tests for each guarantee. These are frozen before Phase B starts. I call this product of Phase A the **Executable Verification Contract**. In Phase B, with the implementation visible, techniques like mutation testing and fuzzing gather the rest of the evidence.
+Sion and April separate an assurance plane from a build plane. In the assurance plane there are two agentic phases:
+
+- In Phase A, a verifier agent receives the specification and the approved **Verification Contract**, but not the implementation, and produces what I call an **Executable Verification Contract**: acceptance tests for each guarantee including property-based tests, invariants, forbidden scenarios and example-based acceptance tests. These are frozen before Phase B starts.
+- In Phase B, with the implementation visible, techniques like mutation testing and fuzzing gather the rest of the evidence.
 
 ![Assurance plane and build plane, from Sion and April (2026), Fig. 1](/assets/articles/who-verifies-the-builder-assurance-build-planes.png)
 *Source: Sion and April, [Who Verifies the Builder?](https://arxiv.org/abs/2610.28667) (2026), Fig. 1 (redrawn).*
 
-In the two loops:
+If we map this framework to two loops:
 
-- The Verification Contract and the Executable Verification Contract belong to the human in the loop, or to a small loop just before the agentic loop. Phase A is human work, assisted by AI. Ambiguities found while writing the Executable Verification Contract are closed in the specification, with the human present.
-- Phase B runs inside the away-from-keyboard loop, which ends with the Assurance Report.
-- The Assurance Report points to each guarantee in the Verification Contract, and the Verification Contract points to the requirements, the domain model and the ADRs. The human release decision is taken on that report.
+- **AI-assisted Human in the Loop:** The Verification Contract and the Executable Verification Contract belong to the human in the loop, or to a small loop just before the agentic loop. Phase A is human work, assisted by AI. Any ambiguities found while writing the Executable Verification Contract are closed in the specification, with the human present.
+- **Autonomous Agentic Loop:** Phase B runs inside the away-from-keyboard loop, which ends with the Assurance Report. The Assurance Report includes evidence that points to each guarantee in the Verification Contract, and the Verification Contract points to the requirements, the domain model and the ADRs.
 
-The chain is: requirements and specification → Verification Contract (what must be demonstrated) → Executable Verification Contract (how it is checked, frozen) → Assurance Report (the evidence).
+Based on the Assurance Report and outside the AFK agentic loop, a human decides whether to release.
 
-Changes to the Verification Contract or the Executable Verification Contract go back to the specification and to human review, never through the implementing agent.
+The chain is as follows:
+
+- **Stakeholder intent** maps to use cases and requirements.
+- **Requirements** are translated into a specification.
+- **The specification** is composed of:
+  - Domain models
+  - APIs and schemas
+  - ADRs
+- From the specification we compose a **Verification Contract**.
+- From the Verification Contract, an agent without access to the implementation derives an **Executable Verification Contract**.
+- A human approves all these artifacts and creates a **frozen baseline**.
+- An autonomous coding agent builds the implementation and the builder tests.
+- The implementation is verified against the Executable Verification Contract.
+- This produces an **Assurance Report** with evidence for each guarantee covered in the Verification Contract, which also points back to the specification and requirements.
 
 ![Human in the loop, baseline and away-from-keyboard loop: the Verification Contract and the Executable Verification Contract are produced in the human in the loop, frozen in an approved baseline, and used read-only by the agents, whose Phase B produces the Assurance Report](/assets/articles/behaviour-validation-hitl-baseline-afk.webp)
 
+Changes to the Verification Contract or the Executable Verification Contract go back to the specification and to human review, never through the implementing agent, so we are effectively shifting behaviour validation left.
+
 ## The Executable Verification Contract
 
-The Executable Verification Contract combines two kinds of checks:
+The Executable Verification Contract contains four kinds of checks:
 
-- **Examples**: given / when / then with concrete data. The then is an expected value.
-- **Invariants**: properties that must hold for any input or sequence of operations. The then is a property.
+- **Acceptance examples**: given / when / then with concrete data and oracle values.
+- **Properties and invariants**: rules that must hold for any input.
+- **Stateful sequence tests**: generated sequences of operations, checking the invariants after each step.
+- **Forbidden scenarios**: things that must never happen, like refunding a payment that was never captured.
 
-Both need a concrete given and when, and in real environments that is the hard part.
+All of them need a known initial state or test fixture (the given), a set of actions (the when), and the oracle (the then). 
 
-### Building it against real environments
+> Building this Executable Verification Contract **upfront** against real environments is the hard part, and the open question that drove this research.
+
+### Building the Executable Verification Contract
 
 Validating a business process requires four elements:
 
