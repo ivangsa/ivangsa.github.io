@@ -47,7 +47,7 @@ Sion and April separate an assurance plane from a build plane. In the assurance 
 - In Phase A, a verifier agent receives the specification and the approved **Verification Contract**, but not the implementation, and produces what I named an **Executable Verification Contract**: acceptance tests for each guarantee, including property-based tests, invariants, forbidden scenarios and example-based acceptance tests. These are frozen before Phase B starts.
 - In Phase B, with the implementation visible, techniques like mutation testing and fuzzing gather the rest of the evidence.
 
-![Assurance plane and build plane, from Sion and April (2026), Fig. 1](/assets/articles/who-verifies-the-builder-assurance-build-planes.png)
+![Assurance plane and build plane, from Sion and April (2026), Fig. 1](/assets/articles/sdd/who-verifies-the-builder-assurance-build-planes.png)
 *Source: Sion and April, [Who Verifies the Builder?](https://arxiv.org/abs/2610.28667) (2026), Fig. 1 (redrawn).*
 
 If we map this framework to the two loops:
@@ -72,7 +72,7 @@ The chain is as follows:
 - The implementation is verified against the Executable Verification Contract.
 - This produces an **Assurance Report** with evidence for each guarantee covered in the Verification Contract, which also points back to the specification and requirements.
 
-![Human in the loop, baseline and away-from-keyboard loop: the Verification Contract and the Executable Verification Contract are produced in the human in the loop, frozen in an approved baseline, and used read-only by the agents, whose Phase B produces the Assurance Report](/assets/articles/behaviour-validation-hitl-baseline-afk.webp)
+![Human in the loop, baseline and away-from-keyboard loop: the Verification Contract and the Executable Verification Contract are produced in the human in the loop, frozen in an approved baseline, and used read-only by the agents, whose Phase B produces the Assurance Report](/assets/articles/sdd/behaviour-validation-loops-planes-full.webp)
 
 Changes to the Verification Contract or the Executable Verification Contract go back to the specification and to human review, never through the implementing agent, so we are effectively shifting behaviour validation left.
 
