@@ -1,6 +1,7 @@
 // Announces new blog articles in the Discord #articles forum.
 // Runs after each deploy. Reads the live RSS, skips articles that already have a forum post,
 // and posts the rest as Iván with the `discord:` intro from the article frontmatter.
+// Articles without a `discord:` field are never announced: the field is the opt-in.
 //
 // Env: DISCORD_BOT_TOKEN (to list forum threads), DISCORD_ARTICLES_WEBHOOK (to post), DRY_RUN=1 to only print.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -84,6 +85,7 @@ for (const item of items) {
 	if ([...posted].some((p) => p === item.title || (p.endsWith('...') && item.title.startsWith(p.slice(0, -3))))) continue;
 	const meta = byTitle.get(item.title) ?? {};
 	if (meta.lang === 'es') continue;
+	if (!meta.discord) { console.log(`skip (no discord: field): ${item.title}`); continue; }
 	const series = meta.series ?? (item.url.includes('/arcadia/') ? 'Arcadia' : undefined);
 	let prefix = '', nav = '', previous;
 	if (series) {
@@ -94,8 +96,8 @@ for (const item of items) {
 		nav = `\n\n📚 **${SERIES_NAMES[series] ?? series}**, part ${n}` + (previous ? `\n← previous: ${link(previous.id)}` : '');
 	}
 	const name = (prefix + item.title).length > 100 ? (prefix + item.title).slice(0, 97) + '...' : prefix + item.title;
-	const content = `${meta.discord ?? item.summary}\n\n${item.url}${nav}`;
-	console.log(`announce: ${name}${meta.discord ? '' : '  (no discord: intro, using summary)'}`);
+	const content = `${meta.discord}\n\n${item.url}${nav}`;
+	console.log(`announce: ${name}`);
 	if (DRY_RUN) continue;
 	const msg = await discord('POST', `${WEBHOOK}?wait=true`, {
 		content, username: AUTHOR, avatar_url: AVATAR, thread_name: name, applied_tags: tagsFor(item.url, item.title), allowed_mentions: { parse: [] },
