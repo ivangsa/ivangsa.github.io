@@ -1,6 +1,6 @@
 ---
 title: "Arcadia Editions: the full user journey"
-summary: "Arcadia Editions is a company I made up to lab-test some ideas around AsyncAPI governance, with an unexpected plot twist. It's an e-commerce company with a business flow complex enough to showcase Event-Driven governance."
+summary: "This is a full user journey, in 15 posts, into AsyncAPI governance for Event-Driven Architectures, from Event Storming to AsyncAPI and Kafka in production, using Arcadia Editions, a complete fictional company."
 date: 2026-12-02
 tags:
   - eda
@@ -13,15 +13,15 @@ featuredImage: assets/articles/arcadia-editions/arcadia-editions-the-full-user-j
 featuredImageAlt: "AsyncAPI Governance: A User Journey. Arcadia Editions shown as a board game whose path goes from the contracts through the pipeline to Kafka, EventCatalog and ZenWave."
 readingTime: "4 min read"
 lang: en
-draft: true
+draft: false
 disclaimer: arcadia
 ---
+
+Arcadia Editions is a company I made up to lab-test some ideas around AsyncAPI governance, with an unexpected plot twist. It's an e-commerce company with a business flow complex enough to showcase Event-Driven governance.
 
 It was designed using two domain-specific languages that later became the specification format used to build several separate implementations.
 
 But this post is not about SDD or the implementation, but about the user journey to build an API governance that lasts.
-
-This is the whole journey, from the first Event Storming to the Kafka topics in production.
 
 ## 1. Discover the business
 
