@@ -10,7 +10,7 @@ tags:
   - zenwave
 featured: false
 featuredImage: assets/articles/arcadia-editions/arcadia-editions-the-full-user-journey.webp
-featuredImageAlt: "Open Source User Journey: AsyncAPI Governance. Arcadia Editions shown as a board game whose path goes from the contracts through the pipeline to Kafka, EventCatalog and ZenWave."
+featuredImageAlt: "AsyncAPI Governance: A User Journey. Arcadia Editions shown as a board game whose path goes from the contracts through the pipeline to Kafka, EventCatalog and ZenWave."
 readingTime: "4 min read"
 lang: en
 draft: false
