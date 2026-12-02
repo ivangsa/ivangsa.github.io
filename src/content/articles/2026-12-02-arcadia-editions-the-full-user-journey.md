@@ -13,7 +13,7 @@ featuredImage: assets/articles/arcadia-editions/arcadia-editions-the-full-user-j
 featuredImageAlt: "AsyncAPI Governance: A User Journey. Arcadia Editions shown as a board game whose path goes from the contracts through the pipeline to Kafka, EventCatalog and ZenWave."
 readingTime: "4 min read"
 lang: en
-draft: false
+draft: true
 disclaimer: arcadia
 ---
 
