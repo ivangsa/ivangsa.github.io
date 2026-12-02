@@ -485,6 +485,22 @@ const bold = (text: string) =>
 		dd {
 			font-size: 9.5pt;
 		}
+
+		/* Scoped rules carry the data-astro-cid attribute, so the global print
+		   block's h2/section/.role spacing never wins. Tighten them here. */
+		h2 {
+			font-size: 15pt;
+			padding-bottom: 0.2rem;
+			margin-bottom: 0.5rem;
+		}
+
+		section {
+			margin-top: 0.9rem;
+		}
+
+		.role {
+			margin-bottom: 0.8rem;
+		}
 	}
 
 	a {
@@ -599,7 +615,6 @@ const bold = (text: string) =>
 		   Open source entries are short, so that is free. */
 		.cv .cv-header,
 		.cv .skill-group,
-		.cv .project,
 		.cv .role-head {
 			break-inside: avoid;
 			page-break-inside: avoid;
@@ -610,6 +625,12 @@ const bold = (text: string) =>
 		   size stop the pages from packing. Let them split instead, never
 		   leaving or carrying fewer than two lines. */
 		.cv li {
+			orphans: 2;
+			widows: 2;
+		}
+
+		/* Long open source entries may split too; keep at least two lines each side. */
+		.cv .project p {
 			orphans: 2;
 			widows: 2;
 		}

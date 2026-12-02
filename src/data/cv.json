@@ -15,10 +15,9 @@
     "image": "/profile-picture-cv-400.jpg",
     "location": "A Coruña, Spain",
     "summary": [
-      "I am a Software Architect and Technical Lead specializing in event-driven architectures, API governance, domain-driven design, and API-first development.",
-      "I design and build software from the Domain, around Kafka, AsyncAPI, OpenAPI, Java and Spring Boot.",
+      "I am a Software Architect and Technical Lead specializing in event-driven architectures, API governance, domain-driven design, and API-first development. I design and build software from the Domain, around Kafka, AsyncAPI, OpenAPI, Java and Spring Boot.",
       "At a major bank I led the design and drove the technical implementation of the governance model for event-driven APIs: built to provide automatic auditability, prevent drift between contracts and production, and grant access only to consumers declared in the contracts.",
-      "My current focus is applying **Domain-Driven Design as Code** to **Spec-Driven Development** for event-driven backend systems built with Spring Boot. Teams capture the spec as domain models and API contracts, and deterministic generators and coding agents implement it. ZenWave SDK and ZenWave Platform are the open-source tools I build to bring DDD as Code into agentic SDD loops. I also mentor teams on domain modeling techniques.",
+      "Now researching and writing about **Domain-Driven Design as Code** for agentic **Spec-Driven Development**. I also mentor teams on domain modeling techniques.",
       "AsyncAPI TSC member and Ambassador. Speaker at Spring I/O and Codemotion."
     ],
     "profiles": [
@@ -44,6 +43,29 @@
     ]
   },
   "current": [
+    {
+      "role": "Author and Researcher · DDD as Code for Spec-Driven Development",
+      "company": "Independent",
+      "summary": "Researching how domain models, rather than Markdown, can be the spec that coding agents implement, and writing a book about it: **When Code Is Cheap**: A field guide to agentic engineering, from domain models to verified behaviour (final draft, 2027).",
+      "highlights": [
+        {
+          "lead": "Three pillars.",
+          "text": "DDD as Code (Event Storming and domain models as code, with ZFL and ZDL), formal verification of the design, and behaviour validation with specification by example and property-based testing."
+        },
+        {
+          "lead": "Two loops.",
+          "text": "A human-in-the-loop design loop where the domain model is the review gate, and an away-from-keyboard loop where agents implement and validate against it."
+        },
+        {
+          "lead": "Tested on a real case.",
+          "text": "Full SDD runs on Arcadia Editions, measured and published as articles at ivangsa.com."
+        },
+        {
+          "lead": "Built with what it describes.",
+          "text": "ZenWave Platform is developed with coding agents (Claude Code, Codex) on a custom agent factory of reusable skills."
+        }
+      ]
+    },
     {
       "role": "Event-Driven Architecture Governance Lead",
       "company": "Capitole Consulting",
