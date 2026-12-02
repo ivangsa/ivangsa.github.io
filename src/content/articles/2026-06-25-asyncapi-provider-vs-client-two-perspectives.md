@@ -11,6 +11,7 @@ featured: false
 featuredImage: assets/articles/provider-client-asyncapi-strategy.excalidraw.svg
 featuredImageAlt: "The provider keeps its AsyncAPI spec in its own repository as the source of truth. The client references it via $ref from a separate repository, avoiding duplication and keeping ownership clear."
 draft: false
+discord: "Not every async operation of an application belongs in the same AsyncAPI file. What it offers (provider) and what it needs (client) are two different things, and I model them separately."
 ---
 
 The [AsyncAPI v3 specification](https://www.asyncapi.com/docs/reference/specification/v3.1.0) says:

@@ -10,6 +10,7 @@ featured: false
 featuredImage: assets/articles/2026-04-12-asyncapi-studio-from-single-file-to-real-world-usage/asynapi-studio.png
 featuredImageAlt: "AsyncAPI Studio: Open and Edit a Real Folder"
 readingTime: "2 min read"
+discord: "Long overdue. AsyncAPI Studio could not open a spec that points to `.avsc` files, which is every Kafka + Avro spec I work with. So I contributed folder support and relative `$ref` resolution. (this was my first agentic programming thing, using AugmentCode and some gpt 5.x model I can't remember)"
 ---
 
 AsyncAPI Studio used to be a single-file editor and it could not resolve relative `$ref`s, and that was a problem for real-world usage.

@@ -12,6 +12,7 @@ featuredImage: assets/articles/arcadia-editions/011-master-yaml-architecture-man
 featuredImageAlt: "The Arcadia Editions architecture manifest pointing at the models and contracts each service owns"
 draft: false
 disclaimer: arcadia
+discord: "With five services nobody sees the 'big picture' anymore. `zenwave-architecture.yml` is the centralized file that points to every domain, service and contract. Let your agents and tools use it. But do not edit it by hand, let the pipeline automate that."
 ---
 
 As Arcadia Editions grows, no single person knows the whole system anymore. Services multiply, and each team knows its own piece well, but nobody can see how the pieces fit together.

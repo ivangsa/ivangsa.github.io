@@ -86,6 +86,7 @@ function getArticleHref(article: CollectionEntry<'articles'>) {
 		{!entry.data.externalOnly && (
 			<article class="content">
 				<Content />
+				<p class="article-discuss">Questions, or disagree with something here? Come talk about it on <a href="https://discord.gg/TWyXEeV2Ae">the ZenWave Discord</a>.</p>
 			</article>
 		)}
 		{(previousArticle || nextArticle) && (

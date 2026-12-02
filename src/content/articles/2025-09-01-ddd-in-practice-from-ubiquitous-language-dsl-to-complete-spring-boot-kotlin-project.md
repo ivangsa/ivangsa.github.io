@@ -16,6 +16,7 @@ lang: en
 externalUrl: https://www.zenwave360.io/posts/DDD-In-Practice_From_DSL_to_Complete_Spring-Boot_Kotlin/
 externalSite: 'ZenWave360'
 externalOnly: true
+discord: "This is a mega post about going from Event Storming findings to a complete Spring Boot project in Kotlin. A good place to start if you want to see the SDK end to end."
 ---
 
 [Read the full article on ZenWave360](https://www.zenwave360.io/posts/DDD-In-Practice_From_DSL_to_Complete_Spring-Boot_Kotlin/)

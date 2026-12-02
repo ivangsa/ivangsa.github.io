@@ -12,6 +12,7 @@ featuredImage: assets/articles/arcadia-editions/012-arcadia-architecture-manifes
 featuredImageAlt: "The Arcadia architecture manifest shown as an Event Catalog of domains, services, and events"
 draft: false
 disclaimer: arcadia
+discord: "EventCatalog was an opensource project at the time of writing this. This post is about how to generate a full website from the same architecture manifest we saw in the previous post."
 ---
 
 The [master YAML](/articles/arcadia/011-master-yaml-architecture-manifest) is where we record the Arcadia architecture, in a file called `zenwave-architecture.yml`. Tools can read it easily, but most people in the company will never open it.

@@ -12,6 +12,7 @@ featuredImage: assets/articles/2026-03-28-ZenWave_DSL_now_supports_State_Machine
 featuredImageAlt: "ZDL domain model for the Orders bounded context in Arcadia Editions"
 draft: false
 disclaimer: arcadia
+discord: "Domain aggregates: everything is about clusters of data, invariants... and state machines. This post is about modeling your domain to the service level."
 ---
 
 If you have been following the series, by now we have generated the scaffold for all five service repos, one per bounded context. The AI read the ZFL, understood the business context, and produced a grounded starting point for each one.

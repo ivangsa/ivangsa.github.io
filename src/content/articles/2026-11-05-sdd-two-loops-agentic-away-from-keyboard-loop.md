@@ -12,6 +12,7 @@ featuredImage: assets/articles/sdd/two-loops-afk-featured.png
 featuredImageAlt: "Software development in two loops: Human in the loop and Away From Keyboard loop. This one is for the AFK loop"
 readingTime: "5 min read"
 draft: false
+discord: "The second loop: agents working away from keyboard from domain models. A hand made orchestrator (a task board, implementers and reviewers). Your orchestrator is also very nice, this was mine at the time of writing."
 ---
 
 This is the second half of [Spec-Driven Development Two Loops](/articles/sdd-two-loops-model-driven-human-in-the-loop/). The first half ended at hand over from the human to the agentic loop.

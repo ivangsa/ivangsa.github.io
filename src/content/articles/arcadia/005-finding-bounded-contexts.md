@@ -14,6 +14,7 @@ readingTime: "4 min read"
 
 draft: false
 disclaimer: arcadia
+discord: "Now it's time to split the solution space of your business around those objects that act as centers of gravity (aggregates)."
 ---
 
 After the Event Storming session, we had a wall full of events.

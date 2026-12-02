@@ -1,0 +1,24 @@
+name: Announce new articles on Discord
+
+on:
+  workflow_run:
+    workflows: [Deploy to GitHub Pages]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  announce:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wait for GitHub Pages to serve the new RSS
+        run: sleep 60
+      - name: Announce
+        run: node scripts/discord-announce.mjs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_ARTICLES_WEBHOOK: ${{ secrets.DISCORD_ARTICLES_WEBHOOK }}

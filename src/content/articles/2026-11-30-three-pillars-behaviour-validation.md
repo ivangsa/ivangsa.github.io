@@ -14,6 +14,7 @@ readingTime: "8 min read"
 lang: en
 draft: false
 featured: false
+discord: "The last bottleneck: validating the result of an agent implementation. If the agent writes the tests and the code from the same spec, who checks the result? This one is about defining the Verification Contract (and its tests) before the agentic loop starts."
 ---
 
 This is the third pillar of [the three pillars of agentic engineering](/articles/three-pillars-of-agentic-engineering/): validating the result.

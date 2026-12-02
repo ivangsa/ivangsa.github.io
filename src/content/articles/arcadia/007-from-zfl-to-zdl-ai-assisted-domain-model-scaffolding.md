@@ -12,6 +12,7 @@ featuredImage: assets/articles/arcadia-editions/007-from-zfl-to-zdl-ai-assisted-
 featuredImageAlt: "AI generated ZDL scaffolding for Arcadia Editions"
 draft: false
 disclaimer: arcadia
+discord: "We got the business flow modeled. Now it's time to drill down into designing each of those services, but why create their model files by hand, when we can ask an agent to create a nice draft version for us? We even have an agent 'skill' for that."
 ---
 
 > **Update, November 2026:** this skill was a first attempt and has been replaced. The current skills are in [ZenWave SDD](https://github.com/ZenWave360/zenwave-sdd).

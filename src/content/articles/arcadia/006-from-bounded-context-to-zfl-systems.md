@@ -13,6 +13,7 @@ featuredImageAlt: "ZFL flow with service fields filled in for Arcadia Editions"
 readingTime: "6 min read"
 draft: false
 disclaimer: arcadia
+discord: "This step is just about configuring which system/service your EventStorming commands belong to."
 ---
 
 In the [previous post](/articles/arcadia/005-finding-bounded-contexts/) we found the main centers of gravity inside the PlaceOrder flow. Catalog Inventory, Orders Checkout, Payments Processing, Fulfillment Shipping, and Notifications Consumer.

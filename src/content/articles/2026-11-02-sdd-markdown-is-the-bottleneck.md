@@ -12,6 +12,7 @@ featuredImage: assets/articles/sdd/markdown-is-the-bottleneck-featured.webp
 featuredImageAlt: Mapping Event Storming to ZenWave Domain Language
 readingTime: "3 min read"
 draft: false
+discord: "How do you read all the Markdown your agent writes for a spec? I can't. This is the problem that started the series."
 ---
 
 A question for those of you that use spec-driven development (SDD) to build software: how do you manage to read all the Markdown files that your LLM generates while it creates the specifications?

@@ -10,6 +10,7 @@ tags:
   - zenwave
 featured: false
 readingTime: "8 min read"
+discord: "Fran Mendez (a good friend) wrote in his newsletter that API drift is still a problem. In Java/Spring I thought it was solved long ago, so I wrote him about that... (this was also published on his newsletter)"
 ---
 
 I'm a big fan of Fran Mendez's work and always silently reading what he writes, not because he is an informed and clever guy, which he is, but because he is a very community-minded person, focused on giving and creating something bigger than himself, and fostering new friendships and connections... which is something way more valuable and important to cherish even if it is just online.

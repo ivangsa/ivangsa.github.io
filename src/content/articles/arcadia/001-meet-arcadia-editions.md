@@ -15,6 +15,7 @@ readingTime: "4 min read"
 
 draft: false
 disclaimer: arcadia
+discord: "A fictional company I built to explore Event-Driven Architecture on the open(source). A limited edition board game retailer, complex enough to make the decisions interesting. This series is a user/developer journey around AsyncAPI governance (and as a surprising plot-twist, Spec-Driven Development from Domain Models)"
 ---
 
 Arcadia Editions is not a real company. I made it up.

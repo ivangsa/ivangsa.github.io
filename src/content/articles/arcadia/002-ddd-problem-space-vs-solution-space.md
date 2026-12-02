@@ -13,6 +13,7 @@ featuredImageAlt: "Event Storming board for the PlaceOrder flow of Arcadia Editi
 readingTime: "3 min read"
 draft: false
 disclaimer: arcadia
+discord: "Before building anything, first understanding the difference between the problem space (your client's problem) and the solution space (your business proposal)."
 ---
 
 The core idea of DDD is simple: understand the problem space first.

@@ -13,6 +13,7 @@ featuredImageAlt: "Event Storming board for the PlaceOrder flow of Arcadia Editi
 readingTime: "8 min read"
 draft: false
 disclaimer: arcadia
+discord: "Want to digitalize EventStorming sessions so they are not lost as forgotten Miro boards or wall pictures? I have designed a custom DSL for design-level around EventStorming policies, the business rules that connect business facts (Events) with the next actions (Commands)."
 ---
 
 In the [previous post](/articles/arcadia/003-event-storming-arcadia-editions) we ran an Event Storming session for the PlaceOrder flow of Arcadia Editions. We have the board. We have the sticky notes. We understand what happens when a collector clicks reserve during a hot drop.

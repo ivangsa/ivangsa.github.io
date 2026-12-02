@@ -12,6 +12,7 @@ featuredImage: assets/articles/arcadia-editions/010-treat-your-service-apis-as-p
 featuredImageAlt: "The Orders Checkout API packaged and versioned as a product that consumers derive clients from"
 draft: false
 disclaimer: arcadia
+discord: "Treat your APIs as products. Nothing new here, but an important part of this user/developer journey, don't miss it."
 ---
 
 > ⚠️ This article is part of Arcadia Editions, a project being built in public. Some of the links point to workflows and articles that are still in progress. They will become available as the series evolves. 🏗️

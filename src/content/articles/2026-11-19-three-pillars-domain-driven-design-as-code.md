@@ -13,6 +13,10 @@ readingTime: "10 min read"
 lang: en
 draft: false
 featured: false
+sameAs:
+    - https://www.linkedin.com/pulse/three-pillars-domain-driven-design-code-iv%C3%A1n-garc%C3%ADa-sainz-aja-hf9xe/
+    - https://medium.com/@ivangsa/three-pillars-domain-driven-design-as-code-30d8abe29089
+discord: "The first pillar: do DDD and Event Storming as Code. In its two sizes: ZFL for process-level and ZDL for designing the software. See how they work awesomely as a spec that humans and agents can share."
 ---
 
 This is the first pillar of [the three pillars of agentic engineering](/articles/three-pillars-of-agentic-engineering/): understanding the domain.

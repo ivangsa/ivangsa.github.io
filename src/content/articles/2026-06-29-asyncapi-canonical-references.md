@@ -11,6 +11,7 @@ featured: false
 featuredImage: assets/articles/asyncapi-reference-strategy.svg
 featuredImageAlt: "A client AsyncAPI spec points through a $ref URL to three possible provider contract targets: a pinned version, production, or main. The main branch is highlighted as the recommended integration reference."
 draft: false
+discord: "Do you need to reference another API's messages or channels? This was a deep-dive research about how to choose the canonical `$ref` to use: A pinned version, an environment alias or main. Each has its trade-offs."
 ---
 
 The [previous post](/articles/asyncapi-provider-vs-client-two-perspectives) introduced the two-spec pattern: each application models two different API definitions:

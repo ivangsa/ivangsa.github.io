@@ -54,6 +54,10 @@ export const collections = {
 			disclaimer: z.enum(['arcadia', 'ai-edited']).optional(),
 			updated: z.coerce.date().optional(),
 			sameAs: z.array(z.string().url()).optional(),
+			/** Personal intro used when the article is announced on Discord. */
+			discord: z.string().optional(),
+			/** Discord series prefix (Arcadia, SDD, Pillars). Arcadia articles get it from their folder. */
+			series: z.string().optional(),
 		}),
 	}),
 	tutorials: defineCollection({

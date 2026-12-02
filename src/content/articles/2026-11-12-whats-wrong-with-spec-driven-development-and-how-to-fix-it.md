@@ -13,6 +13,7 @@ featuredImageAlt: "Banner titled \"What's wrong with SDD, and how to fix it\": a
 readingTime: "10 min read"
 lang: en
 draft: false
+discord: "Have you tried to spec a complex distributed system using markdown upfront without drowning in Markdown and going mad? This is a proposal about how to design spec-anchored Event-Driven architectures."
 ---
 
 Colin Eberhardt [put Spec Kit through its paces](https://blog.scottlogic.com/2025/11/26/putting-spec-kit-through-its-paces-radical-idea-or-reinvented-waterfall.html), and one CRUD feature produced about 2,577 lines of Markdown for 689 lines of code. Reviewing it took him around three and a half hours.

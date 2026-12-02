@@ -13,6 +13,7 @@ featuredImageAlt: ""
 readingTime: "12 min read"
 
 draft: false
+discord: "Three small upstream fixes to the Apicurio Registry Maven plugin, so you can run it from the command line with almost no configuration. Boring work, but it unblocked a lot for me."
 ---
 
 [Apicurio Registry](https://github.com/Apicurio/apicurio-registry) gives your API schemas a canonical, versioned URL. That is paramount for API governance.

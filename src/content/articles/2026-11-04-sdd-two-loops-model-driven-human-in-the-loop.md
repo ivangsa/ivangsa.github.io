@@ -12,6 +12,7 @@ featuredImage: assets/articles/sdd/two-loops-human-in-the-loop-featured.png
 featuredImageAlt: "Software development in two loops: Human in the loop and Away From Keyboard loop. This one if for HITL"
 readingTime: "5 min read"
 draft: false
+discord: "Agentic engineering has two loops, this is the first one: humans and agents building the model together with DDD techniques, before we hand it to the second (agentic) loop."
 ---
 
 In the [first article](/articles/sdd-markdown-is-the-bottleneck/) of this series I wrote that I cannot read Markdown at the speed an LLM writes it, and that when I don't read everything, decisions slip into the implementation as if I had already approved them. In the [second one](/articles/sdd-from-event-storming-to-a-model-your-agents-can-read/) I wrote that designing one bounded context at a time is not enough anymore, because agentic loops need a big design upfront.

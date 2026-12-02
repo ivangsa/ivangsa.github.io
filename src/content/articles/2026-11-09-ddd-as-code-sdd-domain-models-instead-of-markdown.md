@@ -13,6 +13,7 @@ featuredImageAlt: "Give agents models, not Markdown: a towering stack of Markdow
 readingTime: "9 min read"
 lang: en
 draft: false
+discord: "The whole idea: give agents domain models instead of Markdown. I didn't know how to name it so I went for 'DDD as Code + SDD': a spec that people can approve and agents can follow."
 ---
 
 As AI agents have become better and faster than humans at writing code, the real challenge is no longer how we write the code, but how we reach a shared understanding with agents, and how we communicate and review our intent.

@@ -14,6 +14,7 @@ featuredImage: assets/articles/api-first-ops-kafka-terraform-banner.webp
 featuredImageAlt: "API First Ops: Provisioning Kafka from AsyncAPI with Terraform"
 readingTime: "7 min read"
 draft: false
+discord: "Using AsyncAPI for generating application code? This one is about using the same contract for provisioning the infrastructure (Kafka) from the same AsyncAPI using Terraform."
 ---
 
 In a previous post, [Preventing API Drift with AsyncAPI](/articles/2026-03-01-preventing-api-drift-with-asyncapi/), I wrote about API drift from the development side.

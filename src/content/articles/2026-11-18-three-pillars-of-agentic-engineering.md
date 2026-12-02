@@ -14,6 +14,10 @@ readingTime: "3 min read"
 lang: en
 draft: false
 featured: false
+sameAs:
+  - https://www.linkedin.com/pulse/when-code-cheap-three-pillars-agentic-engineering-garc%C3%ADa-sainz-aja-ztrfe/
+  - https://medium.com/p/863452ab2b7b
+discord: "When code gets cheap, what is left is understanding the domain, proving the design and validating the result. A short intro to the three proposals that follow."
 ---
 
 ## Code is becoming cheap, design and verification still not

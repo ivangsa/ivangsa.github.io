@@ -10,6 +10,7 @@ featured: false
 featuredImage: assets/articles/2026-03-28-ZenWave_DSL_now_supports_State_Machines/state-machines.excalidraw.svg
 featuredImageAlt: "ZenWave Domain Language (ZDL) now speaks State Machines"
 readingTime: "4 min read"
+discord: "How I avoided adding a new syntax for State Machines into the ZDL. In the end two annotations were enough, `@lifecycle` and `@transition`, and the SDK implements and enforces the transitions for you. (this post was edited with AI, you can see how nice it writes English for me...)"
 ---
 
 ZenWave Domain Language (ZDL) started with a simple goal: help me think about 

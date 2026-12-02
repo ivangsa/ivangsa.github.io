@@ -16,6 +16,7 @@ readingTime: "5 min read"
 
 draft: false
 disclaimer: arcadia
+discord: "EventStorming is about business and technical experts discussing business facts (not technology) and their chronology."
 ---
 
 Before writing a single line of code, we need to understand what actually happens in the business.

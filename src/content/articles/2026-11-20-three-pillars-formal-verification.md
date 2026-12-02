@@ -15,6 +15,7 @@ readingTime: "7 min read"
 lang: en
 draft: false
 featured: false
+discord: "This came as a surprise bc I'm not a formal verification expert. This is my exploration of how far the domain languages ZFL and ZDL together can take us towards TLA+."
 ---
 
 This is the second pillar of [the three pillars of agentic engineering](/articles/three-pillars-of-agentic-engineering/): proving the design.

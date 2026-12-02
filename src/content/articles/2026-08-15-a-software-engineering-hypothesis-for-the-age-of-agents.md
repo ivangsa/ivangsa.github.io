@@ -11,6 +11,7 @@ featuredImage: assets/articles/2026-08-15-software-engineering-hypothesis-loop.s
 featuredImageAlt: "Five steps in a loop: Understand with experts, engineers, and agents; Model with ZFL; Generate with ZenWave SDK; Use with Arcadia Editions; Learn by feeding new understanding back."
 readingTime: "15 min read"
 draft: false
+discord: "I dictated this one on my phone, arguing with an agent. It is the hypothesis behind everything I write now. The SDD and Three Pillars series explain it much better."
 ---
 
 Agents make code cheap to produce, but someone still has to understand what the code is for. My hypothesis is that the cheaper code gets, the more valuable it becomes to keep that understanding explicit, in a model that humans, agents, and generators all work from. The loop I am testing is: understand the domain, model it as text, generate what is already decided, build the rest, use it as a customer would, and feed what I learn back into the model.
