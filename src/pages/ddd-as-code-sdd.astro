@@ -99,7 +99,7 @@ const specFiles = [
 				</li>
 			</ul>
 			<p>
-				My focus is the human loop. The agentic loop is a technical challenge, and it will keep
+				<strong>My focus is the human loop.</strong> The agentic loop is a technical challenge, and it will keep
 				changing as the tools evolve. The lasting work is getting models a human can read and
 				approve, and that stay in the team's heads.
 			</p>
@@ -266,10 +266,13 @@ const specFiles = [
 			</figure>
 
 			<h3>Built to last</h3>
-			<p>
-				Code is now very easy to change. Some things are not: <strong>data, APIs and events</strong>.
-				That is what we model here.
-			</p>
+			<p>Code is now very easy to change. Some things are not:</p>
+			<ul class="checks">
+				<li>Data</li>
+				<li>APIs</li>
+				<li>Events</li>
+			</ul>
+			<p>That is what we model here.</p>
 			<div class="steps">
 				<figure data-title="Data"><img src={`${img}/zdl-data.webp`} alt="ZDL for data: aggregates and entities." loading="lazy" /></figure>
 				<figure data-title="APIs"><img src={`${img}/zdl-apis.webp`} alt="ZDL for APIs: services and commands with OpenAPI annotations." loading="lazy" /></figure>
@@ -367,18 +370,29 @@ const specFiles = [
 
 			<h3>The book</h3>
 			<div class="book">
-				<img src={`${img}/book-cover.webp`} alt="Book cover: When Code Is Cheap, a field guide to agentic engineering, from domain models to verified behaviour." width="200" height="300" loading="lazy" />
 				<p>
 					<em>When Code Is Cheap: A field guide to agentic engineering, from domain models to
 					verified behaviour</em>. Everything on this page, the long version. Coming soon. The
 					articles behind it are <a href={`${a}/three-pillars-of-agentic-engineering/`}>free today</a>.
 				</p>
+				<img src={`${img}/book-cover.webp`} alt="Book cover: When Code Is Cheap, a field guide to agentic engineering, from domain models to verified behaviour." width="200" height="300" loading="lazy" />
 			</div>
 		</section>
 
 		<!-- 12. Closing -->
 		<footer class="close">
-			<p>If your team is working on something like this, I'd like to hear about it: <a href={contact}>ivangsa@gmail.com</a></p>
+			<div class="who">
+				<img src={`${img}/ivangsa-round.webp`} alt="Ivan Garcia Sainz-Aja speaking at Spring I/O 2025" width="112" height="112" loading="lazy" />
+				<div>
+					<a class="name" href="/about/">Ivan Garcia Sainz-Aja</a>
+					<p>
+						Agentic builder · AsyncAPI TSC member · Spring I/O speaker<br />
+						Author of <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
+					</p>
+				</div>
+			</div>
+			<p class="cta-text">If your team is working on something like this, I'd like to hear about it.</p>
+			<a class="cta" href={contact}>✉ Write to me: ivangsa@gmail.com</a>
 			<p class="links">
 				<a href={zenwave}>zenwave360.io</a> · <a href={arcadia}>Arcadia Editions</a> ·
 				<a href={slides}>Talk slides</a> · <a href={`${a}/three-pillars-of-agentic-engineering/`}>Articles</a> ·
@@ -537,6 +551,52 @@ const specFiles = [
 
 	.points strong {
 		color: var(--gray-0);
+	}
+
+	.close .cta-text {
+		margin-top: 1.5rem;
+		font-size: var(--text-lg);
+		color: var(--gray-0);
+	}
+
+	.cta {
+		display: inline-block;
+		margin-top: 0.9rem;
+		padding: 0.7rem 1.3rem;
+		border-radius: 999px;
+		background: #00abc5;
+		color: #fff;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.cta:hover {
+		background: #008ba1;
+	}
+
+	.checks {
+		list-style: none;
+		margin: 0.75rem 0;
+		padding: 0;
+		display: grid;
+		gap: 0.4rem;
+		font-size: var(--text-lg);
+		font-weight: 600;
+		color: var(--gray-0);
+	}
+
+	.checks li::before {
+		content: '✓';
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.4em;
+		height: 1.4em;
+		margin-right: 0.6rem;
+		border-radius: 0.3rem;
+		background: #2f9e63;
+		color: #fff;
+		font-size: 0.85em;
 	}
 
 	.pillars {
