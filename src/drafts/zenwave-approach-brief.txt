@@ -1,0 +1,278 @@
+BRIEF: /ddd-as-code-sdd
+When Code Is Cheap: Software Engineering in 2027
+The ZenWave methodology, as one page
+=====================================================================
+
+PURPOSE
+-------
+A single page I can send to CTOs and senior engineering people when I
+approach a company. It explains the approach and the methodology in one
+place, so they don't have to dig through the blog, the slides and
+zenwave360.io to piece it together.
+
+It is NOT a sales page. No "book a workshop" pitch. Explain, link to
+depth, one quiet contact line at the end.
+
+Contact email: ivangsa+approach@gmail.com (so I know where mail comes from).
+Indexed by Google (no noindex).
+
+
+GROUND RULES
+------------
+- Keep the full site nav (home, articles, CV, projects). Visitors must be
+  able to keep browsing. (Reverts the "bare" layout of v1.)
+- Follow the structure of the talk "When Code Is Cheap", not the old
+  LinkedIn brief.
+  Source: arcadia-editions-slides/talks/when-code-is-cheap/slides.md
+  Slide numbers below = visible slides in Slidev (hidden slides not counted).
+- "Generate less code / deterministic templates" is NOT the headline.
+  In the talk it is an Extra Ball, and it stays a side note here.
+- The page in v1 was too long to show someone. Short text, images do the
+  work, carousels for image sequences, link out for depth.
+- Use my own words from the articles, not new copy.
+
+
+STORYLINE
+---------
+
+0. HERO
+   "When Code Is Cheap: Software Engineering in 2027"   (2027, not 2026)
+
+1. THE THREE PILLARS
+   Generating code becomes cheap. Design and verification still don't.
+     - Understanding the domain       -> DDD as Code
+     - Proving the design is correct  -> Formal Verification
+     - Validating the result          -> Verification Contract /
+                                         Behaviour Validation
+   All three happen BEFORE the spec goes to the agent.
+   Visuals: slide 2 (the list, all clicks revealed) and slide 3
+   (three pillars comic), or the featured image of the first article.
+   Links (article series "Three pillars of agentic engineering"):
+     - /articles/three-pillars-of-agentic-engineering/
+     - /articles/three-pillars-domain-driven-design-as-code/
+     - /articles/three-pillars-formal-verification/
+     - /articles/three-pillars-behaviour-validation/
+
+2. TWO LOOPS
+   Spec-driven development runs in two loops:
+     - Human in the Loop (HITL): models a human can read and approve.
+     - Away From Keyboard (AFK): agents implement the approved models.
+   My focus is the human loop. The agentic loop is interchangeable and
+   will keep changing fast as tools evolve. The lasting work is getting
+   models a human can read and approve, and that stay in people's heads,
+   in the team's shared context.
+   Visual: slide 4 (both loop images).
+   Links:
+     - /articles/sdd-two-loops-model-driven-human-in-the-loop/
+     - /articles/sdd-two-loops-agentic-away-from-keyboard-loop/
+
+3. THE PROBLEM: MARKDOWN IS THE BOTTLENECK
+   Brief. Two points, in my words:
+     a) To let the agentic loop run on its own, specs must be complete,
+        concrete and detailed, "down to the level where the agent doesn't
+        need to ask".
+     b) Two options: write that prose yourself ("you may end up writing
+        more text than the code itself"), or let an LLM write it, and
+        then "you cannot possibly read and validate it at the speed of an
+        agent". Decisions slip in unread and the agent takes them as
+        gospel.
+   Optional data point: 2,577 lines of Markdown for 689 lines of code
+   (Spec Kit, Colin Eberhardt).
+   Visual: slide 6 (Markdown Mayhem: LLM paper flood).
+   Links:
+     - /articles/sdd-markdown-is-the-bottleneck/
+     - /articles/whats-wrong-with-spec-driven-development-and-how-to-fix-it/
+
+4. THE PROPOSAL: DOMAIN-DRIVEN DESIGN AS CODE
+   The most important pillar.
+   Model the domain by digitalizing the EventStorming sessions at two
+   zoom levels:
+     - process level  (business flows)
+     - design level   (software design of each service / module)
+   One DSL per level. Do NOT go into the DSLs yet; at most one image,
+   probably none.
+   Visual: slide 9 with both clicks revealed (blueprint stack ->
+   place-order.zfl + payments-processing.zdl).
+   Links:
+     - /articles/sdd-from-event-storming-to-a-model-your-agents-can-read/
+     - /articles/dm-sdd-domain-model-spec-driven-development/
+
+5. HOW DO I KNOW IT WORKS? ARCADIA EDITIONS
+   I tried it on a fictional company used as an idea lab.
+   Text (from the Factorial cover letter):
+     "Arcadia Editions, an OSS fictional ecommerce that works as my
+     laboratory, first for API governance and now for spec-driven
+     development, implementing the ecommerce (5 microservices or
+     1 monolith) using agentic loops without resorting to markdown
+     specs." github.com/arcadia-editions
+   Possibly also the ZenWave Platform paragraph from the same letter
+   (VS Code extension, one graph from EventStorming as Code to the
+   APIs, "an architectural world model for both technical experts and
+   coding agents").
+
+   5a. ARCADIA IN NUMBERS (slide 18). Build it as an HTML table:
+       "I built Arcadia Editions using only the models as specs for the
+       agents."
+
+         file                         LOC   NCLOC  tokens (est.)
+         place-order-flow.zfl         346   178    ~3.5k
+         orders-checkout.zdl          184   149    ~1.5k
+         catalog-inventory.zdl        263   193    ~1.9k
+         catalog-products.zdl         107    90    ~0.7k
+         payments-processing.zdl      252   174    ~2.2k
+         fulfillment-shipping.zdl     157   117    ~1.2k
+         notifications-consumer.zdl   145   116    ~1.1k
+         total                      1,454 1,017    ~14k
+
+       Plus the context bar: the whole system ~14k vs smart zone ~100k
+       vs a 1M context.
+       Plus the right-hand tree: ZFL + ZDL ->
+         modular monolith (Spring Boot Java, Spring Boot Kotlin, Quarkus)
+         microservices (5 services: orders-checkout, catalog-inventory, payments-processing, fulfillment-shipping, notifications-consumer)
+       Message: these DSL files were the ONLY spec for the implementation.
+
+   5b. "TRY IT WITH YOUR AGENT" (page does not exist yet, WIP)
+       Link to an instructions page in the Arcadia Editions GitHub:
+         - a script that checks out the repos you need
+         - a prompt to analyze specific parts
+       Copy them as they are, change the script, change the prompt, or
+       write your own.
+
+6. DSL 1: BUSINESS FLOWS (ZFL, process level)
+   Models business flows from EventStorming. (Note: the spoken notes said
+   "design level"; ZFL is process level in the slides. Confirm.)
+   Visual: slide 19 (Arcadia EventStorming in Miro).
+   Code: slides 20, 21, 22 (ZFL building blocks), as code blocks.
+   Maybe a carousel from slide 23 on: ZFL projections
+   (event flow, systems, sequence diagrams).
+
+7. DSL 2: SERVICE DESIGN (ZDL, design level)
+   Zoom from the business flow into the design of each microservice or
+   module.
+   Visual: slide 29 (EventStorming -> ZDL mapping, information-dense).
+
+   7a. BUILT TO LAST (slide 30)
+       Code is now very easy to change. Some things are not: data, APIs
+       and events. That's what we model here.
+       Carousel: slides 31, 32, 33 (ZDL for data, APIs, events).
+
+   7b. SIDE NOTE: KEEPING CODE QUALITY FROM DECAYING
+       Instead of generating 100% of the code with agents, generate the
+       structure with deterministic templates. ZDL is parseable and
+       structured, so a lot of code can be generated from it:
+       Visual: Coruña JUG talk, slide 50, mermaid "Many artifacts, not
+       one shot":
+         ZDL -> OpenAPI -> controllers, API tests
+             -> AsyncAPI -> producers (+ transactional outbox),
+                            consumers, models/DTOs
+             -> tests -> unit tests (in-memory mocks),
+                         integration tests (vertical slices)
+             -> backend code -> microservices, modular monoliths
+       (arcadia-editions-slides/2026-11-19-coruna-jug/#/50)
+       Highly configurable if you want a different architecture.
+       History: started with Spring Boot Java, then Spring Boot Kotlin,
+       now an unofficial experimental Quarkus implementation.
+       Agents copy the patterns in the repo; if those patterns came from
+       your best templates, quality stays consistent.
+
+8. A CONNECTED GRAPH
+   ZFL + ZDL form one connected graph, deterministically parseable.
+   Visual: slide 34 (Connected Graph: ZFL <-> ZDL).
+   This opens the door to formal verification.
+
+9. PILLAR 2: FORMAL VERIFICATION
+   Take from the formal verification article: when correct pieces behave
+   incorrectly; ZFL -> state machine per bounded context; the experiment
+   model-checking Arcadia Editions; ZFL is not 100% of TLA+.
+   Slides 37-44.
+   Link: /articles/three-pillars-formal-verification/
+
+10. PILLAR 3: VERIFICATION CONTRACT
+    Behaviour validation: examples and properties, approved by humans
+    before the agent starts, run against the code. Verification Contract
+    and Executable Verification Contract.
+    Slides 45-49.
+    Link: /articles/three-pillars-behaviour-validation/
+
+11. EXTRA BALL
+    a) Deterministic generation (if not fully covered in 7b).
+    b) Architecture manifest: one YAML that links all domain models and
+       APIs -> an architectural world model: what the whole architecture
+       of your organization looks like.
+       Already exists:
+         - a Kotlin Multiplatform library that parses it
+         - ZenWave Platform for VS Code that visualizes it
+         - an EventCatalog generator
+       A whole ecommerce fits in ~14k tokens, about 10% of the most
+       conservative smart zone of a model like Opus 5.
+       You could actually talk to your architecture, to your whole
+       organization's spec, because these aren't verbose Markdown specs
+       people have to search with RAG or grep. They take very few tokens.
+       Slides 53-59.
+
+12. CLOSING + CONTACT
+    One line, not a pitch. ivangsa+approach@gmail.com
+    Links: zenwave360.io, Arcadia Editions on GitHub, talk slides,
+    article series, LinkedIn.
+
+
+LINKS
+-----
+Three pillars of agentic engineering
+  https://ivangsa.com/articles/three-pillars-of-agentic-engineering/
+  https://ivangsa.com/articles/three-pillars-domain-driven-design-as-code/
+  https://ivangsa.com/articles/three-pillars-formal-verification/
+  https://ivangsa.com/articles/three-pillars-behaviour-validation/
+Spec-driven development
+  https://ivangsa.com/articles/sdd-markdown-is-the-bottleneck/
+  https://ivangsa.com/articles/sdd-from-event-storming-to-a-model-your-agents-can-read/
+  https://ivangsa.com/articles/sdd-two-loops-model-driven-human-in-the-loop/
+  https://ivangsa.com/articles/sdd-two-loops-agentic-away-from-keyboard-loop/
+  https://ivangsa.com/articles/dm-sdd-domain-model-spec-driven-development/
+  https://ivangsa.com/articles/whats-wrong-with-spec-driven-development-and-how-to-fix-it/
+Slides
+  https://arcadia-editions.github.io/arcadia-editions-slides/when-code-is-cheap/
+  https://arcadia-editions.github.io/arcadia-editions-slides/2026-11-19-coruna-jug/#/50
+Repos / tools
+  https://github.com/arcadia-editions
+  https://www.zenwave360.io/
+
+
+OPEN QUESTIONS (for the grilling session)
+-----------------------------------------
+1. Length: 12 sections is the talk, not a page. What gets cut, what
+   collapses into a carousel, what becomes "read more"?
+2. Order: two loops before or after the Markdown problem? (Slides:
+   pillars -> two loops -> problem -> proposal.)
+3. Pillars 2 and 3: full sections, or one short block each linking to
+   the articles, since the page is mostly about DDD as Code?
+4. Deterministic generation: side note inside ZDL (7b), Extra Ball (11),
+   or both?
+5. "Try it with your agent" page in the Arcadia GitHub: ship the landing
+   page before it exists, or wait?
+6. Slide images: copy them to ivangsa.com/public, or link the deployed
+   slides?
+7. Does the page also need a "who am I" block for a CTO who doesn't know
+   me (AsyncAPI TSC, Spring I/O, 4 years with ZDL in production)?
+8. Title: is the 2027 framing also for the talk slides, or only for this
+   page?
+
+
+DECISIONS (grilling, 2026-12-03)
+--------------------------------
+- Budget: ~3 min read. Talk order kept. 12 sections; 8 (graph) and 9 (FV) stay separate.
+- ZFL = process level, ZDL = design level.
+- Deterministic generation: 2-line intro under ZDL + full block in Extra Ball.
+- Extra Ball order: generation -> architecture manifest -> book (cover.png as webp,
+  "coming soon, articles free today", no signup).
+- Try-it link: arcadia-editions-architecture/docs/analyze-with-agents.md. Go live only once pushed.
+- No ZenWave Platform paragraph in Arcadia section (lives in Extra Ball).
+- Normal layout: site nav + footer. No hero CTAs. Intro line only:
+  "Ivan Garcia Sainz-Aja · Agentic builder, AsyncAPI TSC member, Spring I/O speaker,
+  author of ZenWave SDK and ZenWave Platform."
+  "4 years in production" moved to the DDD as Code section.
+- Pillars 2 and 3: ~3 sentences, one image, one link each.
+- ZFL building blocks as images in the carousel (20-25), not code blocks.
+- Images copied to public/assets/articles/ddd-as-code-sdd/ (webp).
+- og:image: three pillars comic. English only. "2027" only on this page.
+- Slug: /ddd-as-code-sdd (first version, no redirect).

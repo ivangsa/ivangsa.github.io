@@ -1,0 +1,892 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+/**
+ * /ddd-as-code-sdd — "When Code Is Cheap", the approach on one page.
+ * Sent to CTOs and senior engineers. Follows the talk; short text, images, links out.
+ * Brief: src/drafts/zenwave-approach-brief.txt
+ */
+const email = 'ivangsa+approach@gmail.com';
+const contact = `mailto:${email}?subject=` + encodeURIComponent('When Code Is Cheap');
+const slides = 'https://arcadia-editions.github.io/arcadia-editions-slides/when-code-is-cheap/';
+const arcadia = 'https://github.com/arcadia-editions';
+const tryIt = 'https://github.com/arcadia-editions/arcadia-editions-architecture/blob/main/docs/analyze-with-agents.md';
+const zenwave = 'https://www.zenwave360.io/';
+const linkedin = 'https://www.linkedin.com/in/ivangarciasainzaja/';
+const a = '/articles';
+const img = '/assets/articles/ddd-as-code-sdd';
+const sdd = '/assets/articles/sdd';
+
+const specFiles = [
+	{ file: 'place-order-flow.zfl', loc: 346, ncloc: 178, tokens: '~3.5k', zfl: true },
+	{ file: 'orders-checkout.zdl', loc: 184, ncloc: 149, tokens: '~1.5k' },
+	{ file: 'catalog-inventory.zdl', loc: 263, ncloc: 193, tokens: '~1.9k' },
+	{ file: 'catalog-products.zdl', loc: 107, ncloc: 90, tokens: '~0.7k' },
+	{ file: 'payments-processing.zdl', loc: 252, ncloc: 174, tokens: '~2.2k' },
+	{ file: 'fulfillment-shipping.zdl', loc: 157, ncloc: 117, tokens: '~1.2k' },
+	{ file: 'notifications-consumer.zdl', loc: 145, ncloc: 116, tokens: '~1.1k' },
+];
+---
+
+<BaseLayout
+	title="When Code Is Cheap: Software Engineering in 2027 | Ivan Garcia Sainz-Aja"
+	description="Generating code becomes cheap. Design and verification still don't. Three pillars: DDD as Code, formal verification, behaviour validation."
+>
+	<Fragment slot="head">
+		<meta property="og:image" content="https://ivangsa.com/assets/articles/sdd/three-pillars-of-agentic-engineering-comic.png" />
+		<meta property="twitter:image" content="https://ivangsa.com/assets/articles/sdd/three-pillars-of-agentic-engineering-comic.png" />
+	</Fragment>
+
+	<main class="wrapper wcc">
+		<!-- 0. Hero -->
+		<header class="hero">
+			<p class="eyebrow">DDD as Code · Spec-Driven Development</p>
+			<h1>When Code Is Cheap: <span>Software Engineering in 2027</span></h1>
+			<div class="who">
+				<img src={`${img}/ivangsa-round.webp`} alt="Ivan Garcia Sainz-Aja speaking at Spring I/O 2025" width="112" height="112" />
+				<div>
+					<a class="name" href="/about/">Ivan Garcia Sainz-Aja</a>
+					<p>
+						Agentic builder · AsyncAPI TSC member · Spring I/O speaker<br />
+						Author of <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
+					</p>
+				</div>
+			</div>
+		</header>
+
+		<!-- 1. Three pillars -->
+		<section>
+			<h2>Generating code becomes cheap. Design and verification still not.</h2>
+			<p>
+				When generating code becomes cheap, what remains are the three pillars of software
+				engineering:
+			</p>
+			<ul class="pillars">
+				<li><span>Understanding the domain</span> <b class="tag ddd">DDD as Code</b></li>
+				<li><span>Proving the design is correct</span> <b class="tag fv">Formal Verification</b></li>
+				<li><span>Validating the result</span> <b class="tag vc">Verification Contract</b></li>
+			</ul>
+			<p>All three happen <strong>before</strong> the spec goes to the agent.</p>
+			<figure>
+				<img
+					src={`${sdd}/three-pillars-of-agentic-engineering-comic.webp`}
+					alt="The three pillars of agentic engineering: Domain-Driven Design, Formal Verification and Behaviour Validation feeding a code generation machine."
+					loading="lazy"
+				/>
+			</figure>
+			<div class="more">
+				<p>Read the series</p>
+				<ul>
+					<li><a href={`${a}/three-pillars-of-agentic-engineering/`}>The three pillars of agentic engineering</a></li>
+					<li><a href={`${a}/three-pillars-domain-driven-design-as-code/`}>DDD as Code</a></li>
+					<li><a href={`${a}/three-pillars-formal-verification/`}>Formal Verification</a></li>
+					<li><a href={`${a}/three-pillars-behaviour-validation/`}>Behaviour Validation</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 2. Two loops -->
+		<section>
+			<h2>Spec-driven development in two loops</h2>
+			<ul class="points">
+				<li>
+					<strong>Human in the Loop (HITL).</strong> Discover the business with Domain-Driven
+					Design and capture the findings in models a human can read and approve.
+				</li>
+				<li>
+					<strong>Away From Keyboard (AFK).</strong> Agents split those models into a backlog of
+					tasks. Once I approve that backlog, an orchestrator agent runs the loop on its own.
+				</li>
+			</ul>
+			<p>
+				My focus is the human loop. The agentic loop is a technical challenge, and it will keep
+				changing as the tools evolve. The lasting work is getting models a human can read and
+				approve, and that stay in the team's heads.
+			</p>
+			<div class="pair">
+				<figure>
+					<img src={`${sdd}/two-loops-human-in-the-loop-featured.png`} alt="Human in the loop: domain models you can read and approve." loading="lazy" />
+				</figure>
+				<figure>
+					<img src={`${sdd}/two-loops-afk-featured.png`} alt="Away from keyboard: agents implement the approved models." loading="lazy" />
+				</figure>
+			</div>
+			<div class="more">
+				<p>Read more</p>
+				<ul>
+					<li><a href={`${a}/sdd-two-loops-model-driven-human-in-the-loop/`}>The human loop</a></li>
+					<li><a href={`${a}/sdd-two-loops-agentic-away-from-keyboard-loop/`}>The agentic loop</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 3. The problem -->
+		<section>
+			<h2>The problem: Markdown is the bottleneck</h2>
+			<p>
+				To let the agentic loop run on its own you need a spec that is sharp and concrete,
+				<em>detailed down to the level where the agent doesn't need to ask</em>. Two options:
+			</p>
+			<ul class="points">
+				<li>You write it by hand, and you may end up writing more text than the code itself.</li>
+				<li>
+					An LLM writes it, and you cannot possibly read and validate it at the speed of an agent.
+					Decisions slip in unread, and the agent takes them as gospel.
+				</li>
+			</ul>
+			<figure>
+				<img src={`${img}/markdown-mayhem.webp`} alt="An engineer drowning in a flood of Markdown pages written by an LLM." loading="lazy" />
+			</figure>
+			<div class="more">
+				<p>Read more</p>
+				<ul>
+					<li><a href={`${a}/sdd-markdown-is-the-bottleneck/`}>Markdown is the bottleneck</a></li>
+					<li><a href={`${a}/whats-wrong-with-spec-driven-development-and-how-to-fix-it/`}>What's wrong with spec-driven development</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 4. The proposal -->
+		<section>
+			<h2>The proposal: Domain-Driven Design as Code</h2>
+			<p>
+				My answer is not new. It is model-driven development: instead of describing the system in
+				prose, you describe it with a model. I take the EventStorming sessions to code, at two zoom
+				levels, with one DSL each:
+			</p>
+			<ul class="points">
+				<li><strong>Process level</strong>: the business flows across services. <b>ZFL</b>.</li>
+				<li><strong>Design level</strong>: the software design of each service or module. <b>ZDL</b>.</li>
+			</ul>
+			<figure>
+				<img src={`${img}/ddd-as-code.webp`} alt="EventStorming, state machine and class diagram blueprints become place-order.zfl (process level) and payments-processing.zdl (design level)." loading="lazy" />
+			</figure>
+			<p>
+				I've been doing this in production for 4 years, writing domain models by hand and
+				generating all the boring parts. Now agents can help with that too.
+			</p>
+			<div class="more">
+				<p>Read more</p>
+				<ul>
+					<li><a href={`${a}/sdd-from-event-storming-to-a-model-your-agents-can-read/`}>From EventStorming to a model your agents can read</a></li>
+					<li><a href={`${a}/dm-sdd-domain-model-spec-driven-development/`}>Domain models instead of Markdown</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 5. Arcadia Editions -->
+		<section>
+			<h2>How do I know it works? Arcadia Editions</h2>
+			<p>
+				<a href={arcadia}>Arcadia Editions</a> is an open source fictional ecommerce that works as
+				my laboratory, first for API governance and now for spec-driven development. I implemented
+				it (5 microservices or 1 monolith) using agentic loops, without resorting to Markdown specs.
+			</p>
+
+			<h3>I built Arcadia Editions using only the models as specs for the agents</h3>
+			<div class="numbers">
+				<table>
+					<thead>
+						<tr><th>file</th><th>LOC</th><th>NCLOC</th><th>tokens (est.)</th></tr>
+					</thead>
+					<tbody>
+						{specFiles.map((f) => (
+							<tr>
+								<td class:list={['f', { zfl: f.zfl }]}>{f.file}</td>
+								<td>{f.loc}</td>
+								<td>{f.ncloc}</td>
+								<td>{f.tokens}</td>
+							</tr>
+						))}
+					</tbody>
+					<tfoot>
+						<tr><td>total</td><td>1,454</td><td>1,017</td><td>~14k</td></tr>
+					</tfoot>
+				</table>
+				<ul class="targets" aria-label="Implementations built from the same models">
+					<li>
+						<b>Modular monolith</b>
+						<span>Spring Boot · Java</span><span>Spring Boot · Kotlin</span><span>Quarkus</span>
+					</li>
+					<li>
+						<b>Microservices</b>
+						<span class="svc">orders-checkout</span><span class="svc">catalog-inventory</span><span class="svc">payments-processing</span><span class="svc">fulfillment-shipping</span><span class="svc">notifications-consumer</span>
+					</li>
+				</ul>
+			</div>
+
+			<div class="ctx" role="img" aria-label="Whole system spec about 14k tokens, smart zone about 100k, 1M context window">
+				<div class="l-top"><span class="l-sys">▼ whole system ~14k</span></div>
+				<div class="bar">
+					<span class="sys" style="width:1.4%"></span>
+					<span class="smart" style="width:8.6%"></span>
+				</div>
+				<div class="legend">
+					<span class="l-smart">▲ smart zone ~100k</span>
+					<span class="l-all">1M context ▲</span>
+				</div>
+			</div>
+			<p>These seven files were the <strong>only</strong> spec for the implementation.</p>
+
+			<p class="try">
+				<strong>Try it with your agent.</strong> A script that checks out the repos you need and a
+				prompt to analyze them: <a href={tryIt}>analyze with agents</a>. Use them as they are, change
+				them, or write your own.
+			</p>
+		</section>
+
+		<!-- 6. ZFL -->
+		<section>
+			<h2>Business flows: ZFL, process level</h2>
+			<p>
+				ZFL captures process-level EventStorming. Its main building block is the
+				<strong>policy</strong>, the business rule that connects a domain event (a business fact)
+				with the next command: <code>when X do Y</code>.
+			</p>
+			<figure>
+				<img src={`${img}/arcadia-eventstorming-miro.webp`} alt="Arcadia Editions process-level EventStorming board in Miro." loading="lazy" />
+			</figure>
+			<div class="steps">
+				<figure data-title="Building blocks: policies"><img src={`${img}/zfl-01-policy.webp`} alt="ZFL policy: when OrderCreated do authorizePayment, emits PaymentAuthorized, PaymentDeclined, PaymentFailed." loading="lazy" /></figure>
+				<figure data-title="Building blocks: sync calls"><img src={`${img}/zfl-02-sync-calls.webp`} alt="ZFL sync calls: call reserveStock, on StockReservedResult emits OrderCreated." loading="lazy" /></figure>
+				<figure data-title="Building blocks: outcomes and owners"><img src={`${img}/zfl-03-outcomes.webp`} alt="ZFL outcomes: each branch named, service says who owns the command." loading="lazy" /></figure>
+				<figure data-title="Projection: event flow"><img src={`${img}/zfl-04-eventflow.webp`} alt="A ZFL file in VS Code next to its event flow diagram." loading="lazy" /></figure>
+				<figure data-title="Projection: systems"><img src={`${img}/zfl-05-systems.webp`} alt="ZFL systems projection: commands and events grouped by system." loading="lazy" /></figure>
+				<figure data-title="Projection: sequence diagrams"><img src={`${img}/zfl-06-sequence.webp`} alt="ZFL sequence diagram projection." loading="lazy" /></figure>
+			</div>
+		</section>
+
+		<!-- 7. ZDL -->
+		<section>
+			<h2>Service design: ZDL, design level</h2>
+			<p>Zoom in from the business flow to the design of each microservice or module.</p>
+			<figure>
+				<img src={`${img}/zdl-eventstorming-mapping.webp`} alt="Design-level EventStorming stickies mapped to ZDL: aggregates, commands, events, policies, read models." loading="lazy" />
+			</figure>
+
+			<h3>Built to last</h3>
+			<p>
+				Code is now very easy to change. Some things are not: <strong>data, APIs and events</strong>.
+				That is what we model here.
+			</p>
+			<div class="steps">
+				<figure data-title="Data"><img src={`${img}/zdl-data.webp`} alt="ZDL for data: aggregates and entities." loading="lazy" /></figure>
+				<figure data-title="APIs"><img src={`${img}/zdl-apis.webp`} alt="ZDL for APIs: services and commands with OpenAPI annotations." loading="lazy" /></figure>
+				<figure data-title="Events"><img src={`${img}/zdl-events.webp`} alt="ZDL for events: event payloads with AsyncAPI channels." loading="lazy" /></figure>
+			</div>
+			<p class="note">
+				ZDL is structured and parseable, so a lot of code can be generated from it with
+				deterministic templates instead of agents. More in <a href="#extra-ball">Extra Ball</a>.
+			</p>
+		</section>
+
+		<!-- 8. Connected graph -->
+		<section>
+			<h2>A connected graph</h2>
+			<p>
+				ZFL and the ZDLs form one connected graph, deterministically parseable. That opens the
+				door to formal verification.
+			</p>
+			<figure>
+				<img src={`${img}/connected-graph.webp`} alt="place-order-flow.zfl references catalog-inventory domain-model.zdl: ZFL + ZDLs, one connected graph." loading="lazy" />
+			</figure>
+		</section>
+
+		<!-- 9. Pillar 2 -->
+		<section>
+			<h2>Pillar 2: Formal Verification</h2>
+			<p>
+				Each service can behave correctly in isolation while the system as a whole behaves
+				incorrectly. From ZFL I derive a state machine per bounded context and model-check every
+				path. On the Place Order flow of Arcadia Editions: 220 states, 3 incorrect final states.
+				The repaired design: 312 states, none incorrect. ZFL is not 100% of TLA+, but humans can
+				read it.
+			</p>
+			<figure>
+				<img src={`${img}/fv-state-machine.webp`} alt="ZFL to a state machine per bounded context: transitions between systems, then the Orders state machine." loading="lazy" />
+			</figure>
+			<div class="more">
+				<p>Read more</p>
+				<ul>
+					<li><a href={`${a}/three-pillars-formal-verification/`}>Formal verification in the age of agentic engineering</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 10. Pillar 3 -->
+		<section>
+			<h2>Pillar 3: Verification Contract</h2>
+			<p>
+				The definition of correctness has to be in place before the agentic loop starts. A
+				<strong>Verification Contract</strong> lists falsifiable guarantees per requirement, in
+				natural language, approved by a human. The <strong>Executable Verification Contract</strong>
+				turns it into examples, acceptance tests and properties, frozen before the implementation
+				and run against the code.
+			</p>
+			<figure>
+				<img src={`${sdd}/behaviour-validation-loops-planes-full.webp`} alt="Top: human in the loop produces the approved, frozen baseline (specification, Verification Contract, Executable Verification Contract); the away-from-keyboard loop builds and produces the Assurance Report; a human decides the release. Bottom: Sion and April's assurance and build planes." loading="lazy" />
+			</figure>
+			<div class="more">
+				<p>Read more</p>
+				<ul>
+					<li><a href={`${a}/three-pillars-behaviour-validation/`}>Behaviour Validation in the age of agentic engineering</a></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 11. Extra Ball -->
+		<section id="extra-ball">
+			<h2>Extra Ball</h2>
+
+			<h3>Deterministic generation: keeping code quality from decaying</h3>
+			<p>
+				Instead of generating 100% of the code with agents, generate the structure with
+				deterministic templates. Agents copy the patterns they find in the repo; if those patterns
+				came from your best templates, quality stays consistent. Highly configurable if you want a
+				different architecture. It started with Spring Boot Java, then Kotlin, and now there is an
+				experimental Quarkus implementation.
+			</p>
+			<figure>
+				<img src={`${img}/generation-many-artifacts.webp`} alt="ZDL generates OpenAPI (controllers, API tests), AsyncAPI (producers with transactional outbox, consumers, DTOs), tests (unit tests with in-memory mocks, integration tests as vertical slices) and backend code (microservices, modular monoliths)." loading="lazy" />
+			</figure>
+
+			<h3>Architecture manifest: an architectural world model</h3>
+			<p>
+				One YAML links every domain model and API in your organization. A Kotlin Multiplatform
+				library parses it, ZenWave Platform for VS Code visualizes it, and an EventCatalog can be
+				generated from it. A whole ecommerce fits in ~14k tokens, about 14% of a conservative smart
+				zone. These aren't verbose Markdown specs you have to search with RAG or grep: you could
+				talk to your whole architecture.
+			</p>
+			<div class="steps">
+				<figure data-title="One manifest, many uses"><img src={`${img}/manifest-flow.webp`} alt="API repos release to the architecture manifest, which feeds ZenWave Platform for VS Code and an EventCatalog." loading="lazy" /></figure>
+				<figure data-title="ZenWave Platform for VS Code"><img src={`${img}/manifest-vscode.webp`} alt="ZenWave Platform for VS Code navigating the architecture." loading="lazy" /></figure>
+				<figure data-title="EventCatalog from the manifest"><img src={`${img}/manifest-eventcatalog.webp`} alt="An EventCatalog generated from the architecture manifest." loading="lazy" /></figure>
+			</div>
+
+			<h3>The book</h3>
+			<div class="book">
+				<img src={`${img}/book-cover.webp`} alt="Book cover: When Code Is Cheap, a field guide to agentic engineering, from domain models to verified behaviour." width="200" height="300" loading="lazy" />
+				<p>
+					<em>When Code Is Cheap: A field guide to agentic engineering, from domain models to
+					verified behaviour</em>. Everything on this page, the long version. Coming soon. The
+					articles behind it are <a href={`${a}/three-pillars-of-agentic-engineering/`}>free today</a>.
+				</p>
+			</div>
+		</section>
+
+		<!-- 12. Closing -->
+		<footer class="close">
+			<p>If your team is working on something like this, I'd like to hear about it: <a href={contact}>ivangsa@gmail.com</a></p>
+			<p class="links">
+				<a href={zenwave}>zenwave360.io</a> · <a href={arcadia}>Arcadia Editions</a> ·
+				<a href={slides}>Talk slides</a> · <a href={`${a}/three-pillars-of-agentic-engineering/`}>Articles</a> ·
+				<a href={linkedin}>LinkedIn</a>
+			</p>
+		</footer>
+	</main>
+
+	<script is:inline>
+		// Image carousels: <div class="steps"> with several <figure data-title>. Without JS they stack.
+		document.querySelectorAll('.wcc .steps').forEach((box) => {
+			const steps = [...box.querySelectorAll(':scope > figure')];
+			if (steps.length < 2) return;
+			const nav = document.createElement('div');
+			nav.className = 'code-steps-nav';
+			nav.innerHTML =
+				'<button type="button" aria-label="Previous">&larr;</button>' +
+				'<button type="button" aria-label="Next">&rarr;</button>' +
+				'<span class="code-steps-count"></span><span class="code-steps-title"></span>';
+			const [prev, next] = nav.querySelectorAll('button');
+			const count = nav.querySelector('.code-steps-count');
+			const title = nav.querySelector('.code-steps-title');
+			let i = 0;
+			const show = (n) => {
+				i = Math.max(0, Math.min(steps.length - 1, n));
+				steps.forEach((s, k) => {
+					s.classList.toggle('is-active', k === i);
+					s.toggleAttribute('inert', k !== i);
+				});
+				prev.disabled = i === 0;
+				next.disabled = i === steps.length - 1;
+				count.textContent = i + 1 + ' / ' + steps.length;
+				title.textContent = steps[i].dataset.title || '';
+			};
+			prev.onclick = () => show(i - 1);
+			next.onclick = () => show(i + 1);
+			box.addEventListener('click', (e) => {
+				if (e.target.tagName === 'IMG') show(i === steps.length - 1 ? 0 : i + 1);
+			});
+			box.tabIndex = 0;
+			box.addEventListener('keydown', (e) => {
+				if (e.key === 'ArrowRight') show(i + 1);
+				else if (e.key === 'ArrowLeft') show(i - 1);
+			});
+			box.append(nav);
+			box.classList.add('is-ready');
+			show(0);
+		});
+	</script>
+</BaseLayout>
+
+<style>
+	.wcc {
+		max-width: 52rem;
+		padding-top: 3rem;
+		padding-bottom: 4rem;
+		color: var(--gray-200);
+	}
+
+	.hero {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.eyebrow {
+		font-size: var(--text-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-400);
+	}
+
+	h1 {
+		font-size: var(--text-4xl, 3rem);
+		color: var(--gray-0);
+		line-height: 1.05;
+	}
+
+	h1 {
+		text-wrap: balance;
+	}
+
+	h1 span {
+		display: block;
+		color: #00abc5;
+		text-wrap: balance;
+	}
+
+	@media (max-width: 40em) {
+		.who img {
+			width: 84px !important;
+			height: 84px !important;
+		}
+	}
+
+	.who {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		margin-top: 1.25rem;
+		color: var(--gray-300);
+	}
+
+	.who img {
+		width: 112px;
+		height: 112px;
+		flex: none;
+		border-radius: 50%;
+		object-fit: cover;
+		border: 4px solid #00abc5;
+	}
+
+	.who .name {
+		font-size: var(--text-lg);
+		font-weight: 700;
+		color: var(--gray-0);
+		text-decoration: none;
+	}
+
+	.who p {
+		margin-top: 0.25rem;
+		line-height: 1.5;
+	}
+
+	h2 {
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+		border-bottom: 1px solid var(--gray-800);
+		padding-bottom: 0.35rem;
+		margin-bottom: 1rem;
+	}
+
+	h3 {
+		font-size: var(--text-md);
+		color: var(--gray-0);
+		margin-top: 1.75rem;
+		margin-bottom: 0.5rem;
+	}
+
+	section {
+		margin-top: 3rem;
+	}
+
+	section > p + p {
+		margin-top: 0.75rem;
+	}
+
+	.points {
+		margin: 0.75rem 0 0.75rem 1.1rem;
+		padding: 0;
+	}
+
+	.points li {
+		margin-bottom: 0.5rem;
+	}
+
+	.points strong {
+		color: var(--gray-0);
+	}
+
+	.pillars {
+		list-style: none;
+		margin: 1.5rem 0;
+		padding: 0;
+		display: grid;
+		gap: 0.9rem;
+		font-size: var(--text-lg);
+	}
+
+	.pillars li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		color: var(--gray-0);
+	}
+
+	.tag {
+		font-size: var(--text-md);
+		padding: 0.15rem 0.7rem;
+		border-radius: 0.35rem;
+		color: #1b2433;
+	}
+	.tag.ddd {
+		background: #a5e8f2;
+	}
+	.tag.fv {
+		background: #fcd98f;
+	}
+	.tag.vc {
+		background: #b8ebcd;
+	}
+
+	figure {
+		margin: 1rem 0 0;
+	}
+
+	figure img,
+	.steps img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.5rem;
+		border: 1px solid var(--gray-800);
+	}
+
+	.pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+	}
+
+	/* Carousel: image and controls in one box, controls below. */
+	.steps {
+		margin-top: 1rem;
+	}
+
+	.steps.is-ready {
+		border: 1px solid var(--gray-800);
+		border-radius: 0.5rem;
+		overflow: hidden;
+		outline: none;
+	}
+
+	.steps.is-ready img {
+		border: 0;
+		border-radius: 0;
+		cursor: pointer;
+	}
+
+	.steps.is-ready > figure {
+		margin: 0;
+	}
+
+	.steps.is-ready > figure:not(.is-active) {
+		display: none;
+	}
+
+	.steps.is-ready > :global(.code-steps-nav) {
+		margin: 0 !important;
+		padding: 0.6rem 0.9rem;
+		border-top: 1px solid var(--gray-800);
+		background: var(--gray-900);
+		justify-content: center;
+	}
+
+	.steps.is-ready > :global(.code-steps-nav .code-steps-title) {
+		flex: 0 1 auto;
+		color: var(--gray-100);
+		font-weight: 600;
+	}
+
+	.steps.is-ready > :global(.code-steps-nav .code-steps-count) {
+		order: -1;
+	}
+
+	.steps.is-ready > :global(.code-steps-nav button:first-of-type) {
+		order: -2;
+	}
+
+	.steps.is-ready > :global(.code-steps-nav button:last-of-type) {
+		order: 1;
+	}
+
+	.note,
+	.links {
+		margin-top: 1rem;
+	}
+
+	/* Read-more blocks: a labelled list of links. */
+	.more {
+		margin-top: 1.5rem;
+		padding: 0.9rem 1.1rem;
+		border-left: 4px solid var(--accent-regular);
+		border-radius: 0 0.5rem 0.5rem 0;
+		background: var(--gray-900);
+	}
+
+	.more > p {
+		font-size: var(--text-sm);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--gray-400);
+	}
+
+	.more ul {
+		list-style: none;
+		margin: 0.4rem 0 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.more li {
+		font-size: var(--text-md);
+	}
+
+	.more a,
+	.links a {
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.more a:hover,
+	.links a:hover {
+		text-decoration: underline;
+	}
+
+	.more li a::before {
+		content: '→\00a0';
+	}
+
+	.links a::after {
+		content: '\00a0→';
+	}
+
+	.note {
+		border-left: 3px solid var(--gray-700);
+		padding-left: 0.75rem;
+	}
+
+	/* Arcadia in numbers */
+	.numbers {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 2.5rem;
+		align-items: center;
+		margin-top: 1.5rem;
+	}
+
+
+	.numbers table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.numbers :is(th, td) {
+		padding: 0.6rem 0.9rem;
+		border-bottom: 1px solid var(--gray-800);
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.numbers :is(th, td):first-child {
+		text-align: left;
+	}
+
+	.numbers th {
+		color: var(--gray-400);
+		font-weight: 600;
+	}
+
+	.numbers td.f {
+		font-family: var(--font-mono, monospace);
+		color: #0b9fb5;
+	}
+
+	.numbers td.f.zfl {
+		color: #d98a00;
+	}
+
+	.numbers tfoot td {
+		border-top: 2px solid var(--gray-300);
+		border-bottom: 0;
+		font-weight: 700;
+		color: var(--gray-0);
+	}
+
+	.targets {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 1rem;
+		border-left: 4px solid #f7a81b;
+		display: grid;
+		gap: 1rem;
+		font-size: var(--text-sm);
+	}
+
+	.targets li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		align-items: baseline;
+	}
+
+	.targets b {
+		width: 100%;
+		color: var(--gray-0);
+	}
+
+	.targets span {
+		padding: 0.05rem 0.5rem;
+		border-radius: 999px;
+		border: 1px solid #00abc5;
+	}
+
+	.targets span.svc {
+		font-size: 0.8rem;
+		border-style: dashed;
+	}
+
+	.ctx {
+		width: min(92%, 44rem);
+		margin: 3rem auto 2.5rem;
+		font-size: var(--text-sm);
+	}
+
+	.ctx .l-top {
+		margin-bottom: 0.35rem;
+	}
+
+	.ctx .bar {
+		display: flex;
+		height: 0.9rem;
+		border-radius: 999px;
+		overflow: hidden;
+		background: var(--gray-800);
+	}
+
+	.ctx .sys {
+		background: #f7a81b;
+	}
+
+	.ctx .smart {
+		background: #8fdcb4;
+		border-right: 2px solid #2f9e63;
+	}
+
+	/* smart zone label sits under the end of the smart zone (10%), 1M at the right */
+	.ctx .legend {
+		position: relative;
+		height: 1.5em;
+		margin-top: 0.35rem;
+	}
+
+	.ctx .legend > span {
+		position: absolute;
+		top: 0;
+		white-space: nowrap;
+	}
+
+	.ctx .l-smart {
+		left: 10%;
+		transform: translateX(-0.45em);
+	}
+
+	.ctx .l-all {
+		right: 0;
+	}
+
+	.l-sys {
+		color: #d98a00;
+		font-weight: 600;
+	}
+	.l-smart {
+		color: #2f9e63;
+		font-weight: 600;
+	}
+	.l-all {
+		color: var(--gray-400);
+	}
+
+	.try {
+		margin-top: 1.25rem;
+		padding: 0.75rem 1rem;
+		border: 1px dashed var(--gray-700);
+		border-radius: 0.5rem;
+	}
+
+	.book {
+		display: flex;
+		gap: 1.25rem;
+		align-items: center;
+	}
+
+	.book img {
+		width: 160px;
+		height: auto;
+		flex-shrink: 0;
+		border-radius: 0.25rem;
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+	}
+
+	.close {
+		margin-top: 3.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--gray-800);
+	}
+
+	@media (max-width: 40em) {
+		.pair,
+		.numbers {
+			grid-template-columns: 1fr;
+		}
+		.numbers table {
+			display: block;
+			overflow-x: auto;
+		}
+		.numbers :is(th, td) {
+			padding: 0.5rem 0.6rem;
+		}
+		.ctx {
+			width: 100%;
+		}
+		.book {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>
