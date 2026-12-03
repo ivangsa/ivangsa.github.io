@@ -215,11 +215,12 @@ const specFiles = [
 				</ul>
 			</div>
 
-			<div class="ctx" role="img" aria-label="Whole system spec about 14k tokens, smart zone about 100k, 1M context window">
-				<div class="l-top"><span class="l-sys">▼ whole system ~14k</span></div>
+			<div class="ctx" role="img" aria-label="7 models (ZFL + ZDL) about 14k tokens, smart zone about 100k, 1M context window">
+				<div class="l-top"><span class="l-sys">▼ 7 models (ZFL + ZDL) ~14k</span></div>
 				<div class="bar">
 					<span class="sys" style="width:1.4%"></span>
 					<span class="smart" style="width:8.6%"></span>
+					<span class="in-bar">Opus 5.5</span>
 				</div>
 				<div class="legend">
 					<span class="l-smart">▲ smart zone ~100k</span>
@@ -229,8 +230,8 @@ const specFiles = [
 			<p>These seven files were the <strong>only</strong> spec for the implementation.</p>
 
 			<p class="try">
-				<strong>Try it with your agent.</strong> A script that checks out the repos you need and a
-				prompt to analyze them: <a href={tryIt}>analyze with agents</a>. Use them as they are, change
+				<strong>👷 Try it with your agent.</strong> Different scripts check out the repos you need, each with a
+				prompt to analyze a different aspect: <a href={tryIt}>analyze with agents</a>. Use them as they are, change
 				them, or write your own.
 			</p>
 		</section>
@@ -784,7 +785,7 @@ const specFiles = [
 	.ctx {
 		width: min(92%, 44rem);
 		margin: 3rem auto 2.5rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-md);
 	}
 
 	.ctx .l-top {
@@ -792,9 +793,10 @@ const specFiles = [
 	}
 
 	.ctx .bar {
+		position: relative;
 		display: flex;
-		height: 0.9rem;
-		border-radius: 999px;
+		height: 2rem;
+		border-radius: 0.5rem;
 		overflow: hidden;
 		background: var(--gray-800);
 	}
@@ -828,6 +830,15 @@ const specFiles = [
 
 	.ctx .l-all {
 		right: 0;
+	}
+
+	.ctx .in-bar {
+		position: absolute;
+		right: 0.75rem;
+		top: 50%;
+		transform: translateY(-50%);
+		font-weight: 600;
+		color: var(--gray-300);
 	}
 
 	.l-sys {
