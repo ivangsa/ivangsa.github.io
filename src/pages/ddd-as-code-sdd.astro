@@ -177,11 +177,14 @@ const specFiles = [
 		<!-- 5. Arcadia Editions -->
 		<section>
 			<h2>How do I know it works? Arcadia Editions</h2>
-			<p>
-				<a href={arcadia}>Arcadia Editions</a> is an open source fictional ecommerce that works as
-				my laboratory, first for API governance and now for spec-driven development. I implemented
-				it (5 microservices or 1 monolith) using agentic loops, without resorting to Markdown specs.
-			</p>
+			<div class="arcadia-intro">
+				<a href={arcadia}><img src={`${img}/arcadia-editions-logo.webp`} alt="Arcadia Editions logo" width="120" height="120" loading="lazy" /></a>
+				<p>
+					<a href={arcadia}>Arcadia Editions</a> is an open source fictional ecommerce that works as
+					my laboratory, first for API governance and now for spec-driven development. I implemented
+					it (5 microservices or 1 monolith) using agentic loops, without resorting to Markdown specs.
+				</p>
+			</div>
 
 			<h3>I built Arcadia Editions using only the models as specs for the agents</h3>
 			<div class="numbers">
@@ -551,6 +554,20 @@ const specFiles = [
 
 	.points strong {
 		color: var(--gray-0);
+	}
+
+	.arcadia-intro {
+		display: grid;
+		grid-template-columns: 120px minmax(0, 1fr);
+		gap: 1.5rem;
+		align-items: center;
+	}
+
+	.arcadia-intro img {
+		display: block;
+		width: 120px;
+		height: 120px;
+		border-radius: 50%;
 	}
 
 	.close .cta-text {
