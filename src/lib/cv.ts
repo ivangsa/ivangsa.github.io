@@ -17,7 +17,7 @@ export type Role = {
 	company: string;
 	client?: string;
 	period?: string;
-	summary: string;
+	summary?: string;
 	highlights?: Highlight[];
 	highlightsCompact?: Highlight[];
 };

@@ -10,15 +10,15 @@
   ],
   "basics": {
     "name": "Ivan Garcia Sainz-Aja",
-    "label": "Java Tech Lead and Software Architect",
+    "label": "Agentic Builder, Tech Lead and Software Architect",
     "tagline": "Hands-on. I own the problem, from the domain model to production.",
     "image": "/profile-picture-cv-400.jpg",
     "location": "A Coruña, Spain",
     "summary": [
-      "I am a Software Architect and Technical Lead specializing in event-driven architectures, API governance, domain-driven design, and API-first development. I design and build software from the Domain, around Kafka, AsyncAPI, OpenAPI, Java and Spring Boot.",
-      "At a major bank I led the design and drove the technical implementation of the governance model for event-driven APIs: built to provide automatic auditability, prevent drift between contracts and production, and grant access only to consumers declared in the contracts.",
-      "Now researching and writing about **Domain-Driven Design as Code** for agentic **Spec-Driven Development**. I also mentor teams on domain modeling techniques.",
-      "AsyncAPI TSC member and Ambassador. Speaker at Spring I/O and Codemotion."
+      "I'm a Technical Leader and Architect specializing in event-driven architectures, API governance, domain-driven design, and API-first development. I design and build software from the Domain, around Kafka, AsyncAPI, OpenAPI, Java and Spring Boot.",
+      "More than twenty years building software, the last years as technical lead and architect at Inditex, Leroy Merlin and a major Spanish bank, where I led the governance model for event-driven APIs.",
+      "Today I build with coding agents favoring domain models over verbose markdown. With agents I build ZenWave Platform, an architectural world model, and Arcadia Editions, the ecommerce laboratory where I test spec-driven development end to end. I am writing a book about the method, When Code Is Cheap.",
+      "AsyncAPI TSC member and Ambassador. Speaker at Spring I/O and Codemotion. I mentor and I like building things other teams build on."
     ],
     "profiles": [
       {
@@ -44,25 +44,24 @@
   },
   "current": [
     {
-      "role": "Author and Researcher · DDD as Code for Spec-Driven Development",
+      "role": "Agentic Builder and Author: ZenWave Platform & When Code Is Cheap",
       "company": "Independent",
-      "summary": "Researching how domain models, rather than Markdown, can be the spec that coding agents implement, and writing a book about it: **When Code Is Cheap**: A field guide to agentic engineering, from domain models to verified behaviour (final draft, 2027).",
       "highlights": [
         {
-          "lead": "Three pillars.",
-          "text": "DDD as Code (Event Storming and domain models as code, with ZFL and ZDL), formal verification of the design, and behaviour validation with specification by example and property-based testing."
+          "lead": "ZenWave Platform.",
+          "text": "A VS Code extension that connects DDD as Code models, two levels of EventStorming and domain models, with the REST and async APIs that implement them, into one graph. An architectural world model for humans and coding agents. zenwave360.io"
         },
         {
-          "lead": "Two loops.",
-          "text": "A human-in-the-loop design loop where the domain model is the review gate, and an away-from-keyboard loop where agents implement and validate against it."
+          "lead": "Arcadia Editions.",
+          "text": "An open source fictional ecommerce that works as my laboratory, first for API governance and now for spec-driven development. Implemented as 5 Spring Boot microservices or 1 Spring Modulith monolith using agentic loops, with domain models as the spec instead of Markdown. github.com/arcadia-editions"
         },
         {
-          "lead": "Tested on a real case.",
-          "text": "Full SDD runs on Arcadia Editions, measured and published as articles at ivangsa.com."
+          "lead": "How I build.",
+          "text": "Claude Code and Codex on a custom agent factory of reusable skills. Verification beyond unit tests: formal verification of the design, specification by example and property-based testing."
         },
         {
-          "lead": "Built with what it describes.",
-          "text": "ZenWave Platform is developed with coding agents (Claude Code, Codex) on a custom agent factory of reusable skills."
+          "lead": "The book.",
+          "text": "When Code Is Cheap: A field guide to agentic engineering, from domain models to verified behaviour. Leanpub, final draft 2027."
         }
       ]
     },
@@ -70,7 +69,7 @@
       "role": "Event-Driven Architecture Governance Lead",
       "company": "Capitole Consulting",
       "client": "Major Spanish bank (under NDA)",
-      "summary": "Defined the governance model for asynchronous APIs end to end, technical and organizational, and drove its adoption through the bank's waterfall demand cycle. I authored the standards, the target architecture and the contract lifecycle from proposal to provisioning, trained the teams that operate it, and act as product owner for the teams that implement it, under these principles:",
+      "summary": "Defined the governance model for asynchronous APIs end to end, technical and organizational, and drove its adoption through the bank's waterfall demand cycle. I authored the standards, the target architecture and the contract lifecycle from proposal to provisioning, trained the teams that operate it, and acted as product owner for the teams that implement it, under these principles:",
       "highlights": [
         {
           "lead": "Specs outlive tools.",
@@ -165,12 +164,12 @@
       ]
     },
     {
-      "name": "Arcadia Editions",
+      "name": "Arcadia Editions · open source ecommerce implementation",
       "url": "https://github.com/arcadia-editions",
       "summary": [
-        "Public playground and idea lab for event-driven governance and ZenWave Platform. A fictional retailer modelled end to end: AsyncAPI and OpenAPI contracts, topic and channel conventions, provider and client perspectives, and the pipelines that turn them into running services.",
-        "Like the Platform, it is built with coding agents, and the reasoning behind each decision is published as an article series at ivangsa.com/articles/arcadia."
-      ]
+        "A fictional ecommerce company, open source from the domain model to production: Event Storming and domain models, AsyncAPI and OpenAPI contracts, Spring Boot services, and the pipelines that provision Kafka topics, schemas and ACLs from the contracts. The reasoning behind each decision is published as a 15-part series at ivangsa.com/articles/arcadia."
+      ],
+      "hideInCompact": true
     },
     {
       "name": "KarateIDE",
@@ -207,7 +206,10 @@
       "items": [
         "Java",
         "Kotlin / KMP",
-        "Spring (Boot, Cloud, Data, Modulith)",
+        "Spring Boot",
+        "Spring Cloud",
+        "Spring Data",
+        "Spring Modulith",
         "Apache Kafka",
         "AsyncAPI",
         "Avro",
@@ -236,6 +238,12 @@
         "Claude Code",
         "Codex",
         "Grok Build"
+      ],
+      "itemsCompact": [
+        "Spec-Driven Development",
+        "DDD as Code",
+        "Claude Code",
+        "Codex"
       ]
     },
     {

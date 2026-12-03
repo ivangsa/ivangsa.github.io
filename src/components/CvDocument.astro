@@ -131,7 +131,7 @@ const bold = (text: string) =>
 									{role.client && <span class="client"> · {role.client}</span>}
 									{role.period && <span class="period"> · {role.period}</span>}
 								</p>
-								<p set:html={bold(role.summary)} />
+								{role.summary && <p set:html={bold(role.summary)} />}
 							</div>
 							{highlights && (
 								<ul>
