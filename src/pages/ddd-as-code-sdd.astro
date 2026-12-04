@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
 
 /**
  * /ddd-as-code-sdd — "When Code Is Cheap", the approach on one page.
@@ -29,7 +31,7 @@ const specFiles = [
 ---
 
 <BaseLayout
-	title="When Code Is Cheap: Software Engineering in 2027 | Ivan Garcia Sainz-Aja"
+	title="Software Engineering Proposal for 2027 (When Code Is Cheap) | Ivan Garcia Sainz-Aja"
 	description="Generating code becomes cheap. Design and verification still don't. Three pillars: DDD as Code, formal verification, behaviour validation."
 >
 	<Fragment slot="head">
@@ -40,7 +42,7 @@ const specFiles = [
 	<main class="wrapper wcc">
 		<!-- 0. Hero -->
 		<header class="hero">
-			<p class="eyebrow">DDD as Code · Spec-Driven Development</p>
+			<p class="eyebrow">DDD as Code + Spec-Driven Development</p>
 			<h1>When Code Is Cheap: <span>Software Engineering in 2027</span></h1>
 			<div class="who">
 				<img src={`${img}/ivangsa-round.webp`} alt="Ivan Garcia Sainz-Aja speaking at Spring I/O 2025" width="112" height="112" />
@@ -48,15 +50,117 @@ const specFiles = [
 					<a class="name" href="/about/">Ivan Garcia Sainz-Aja</a>
 					<p>
 						Agentic builder · AsyncAPI TSC member · Spring I/O speaker<br />
-						Author of <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
+						Building <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
 					</p>
 				</div>
 			</div>
 		</header>
 
+		<!-- 0b. Intro (draft, text under review) -->
+		<section class="intro">
+			<p class="lede">
+				<strong>Design and verification are the new bottlenecks</strong>,<br />and
+				<strong class="warn">Markdown is making things worse</strong>.
+			</p>
+			<p>
+				<span class="hl">Spec-Driven Development</span> is the way, but in order to leverage long-running autonomous agentic
+				coding loops we need specs that are detailed enough to leave nothing to guess.
+				That leaves two options:
+			</p>
+			<div class="options">
+				<p class="bubble">
+					<span class="ico" aria-hidden="true">✍️</span>
+					<span><strong>Write the spec by hand</strong>, and you may end up writing more text than the code itself.</span>
+				</p>
+				<p class="bubble">
+					<span class="ico" aria-hidden="true">🤖</span>
+					<span><strong>Let an agent write it</strong>, and you end up with more Markdown than you can review and approve.</span>
+				</p>
+			</div>
+			<div class="proposal">
+				<p class="lead">My proposal in a nutshell is <strong>DDD as Code</strong>:</p>
+				<ul class="light-checks">
+					<li>compact domain models you and your agents can read,</li>
+					<li>instead of piles of Markdown specs.</li>
+				</ul>
+				<p>Two DSLs for capturing EventStorming as code:</p>
+				<ul class="dsl">
+					<li>
+						<b class="tag zfl">ZFL</b>
+						<span><strong>Process level</strong>: the business flows across services.</span>
+					</li>
+					<li>
+						<b class="tag zdl">ZDL</b>
+						<span><strong>Software design level</strong>: the design of each service or module.</span>
+					</li>
+				</ul>
+			</div>
+			<div class="today">
+				<p class="today-label">How do I know it works? Arcadia Editions</p>
+				<p>
+					An entire e-commerce system, <a href={arcadia}>Arcadia Editions</a>, fits in 7 files (1 ZFL +
+					6 ZDL), <strong>~14k tokens</strong>: a fraction of the smart zone of your agent's context window.
+				</p>
+
+				<h3>I built Arcadia Editions using only the models as specs for the agents</h3>
+				<div class="numbers">
+					<table>
+						<thead>
+							<tr><th>file</th><th>LOC</th><th>NCLOC</th><th>tokens (est.)</th></tr>
+						</thead>
+						<tbody>
+							{specFiles.map((f) => (
+								<tr>
+									<td class:list={['f', { zfl: f.zfl }]}>{f.file}</td>
+									<td>{f.loc}</td>
+									<td>{f.ncloc}</td>
+									<td>{f.tokens}</td>
+								</tr>
+							))}
+						</tbody>
+						<tfoot>
+							<tr><td>total</td><td>1,454</td><td>1,017</td><td>~14k</td></tr>
+						</tfoot>
+					</table>
+					<ul class="targets" aria-label="Implementations built from the same models">
+						<li>
+							<b>Modular monolith</b>
+							<span>Spring Boot · Java</span><span>Spring Boot · Kotlin</span><span>Quarkus</span>
+						</li>
+						<li>
+							<b>Microservices</b>
+							<span class="svc">orders-checkout</span><span class="svc">catalog-inventory</span><span class="svc">payments-processing</span><span class="svc">fulfillment-shipping</span><span class="svc">notifications-consumer</span>
+						</li>
+					</ul>
+				</div>
+				<div class="ctx" role="img" aria-label="7 models (ZFL + ZDL) about 14k tokens, smart zone about 100k, 1M context window">
+					<div class="l-top"><span class="l-sys">▼ 7 models (ZFL + ZDL) ~14k</span></div>
+					<div class="bar">
+						<span class="sys" style="width:1.4%"></span>
+						<span class="smart" style="width:8.6%"></span>
+						<span class="in-bar">Opus 5.5</span>
+					</div>
+					<div class="legend">
+						<span class="l-smart">▲ smart zone ~100k</span>
+						<span class="l-all">1M context ▲</span>
+					</div>
+				</div>
+			</div>
+			<div class="next">
+				<p>
+					Want to bring this to your team or organization? Let's talk.
+				</p>
+				<CallToAction href={contact}>
+					Contact me
+					<Icon icon="envelope" size="1.2em" />
+				</CallToAction>
+			</div>
+			<p class="continue">You can use the rest of this page to dive deeper into different aspects.</p>
+		</section>
+
 		<!-- 1. Three pillars -->
 		<section>
-			<h2>Generating code becomes cheap. Design and verification still not.</h2>
+			<h2>Generating code becomes cheap. Design and verification is a bottleneck. Code quality is a problem.</h2>
 			<p>
 				When generating code becomes cheap, what remains are the three pillars of software
 				engineering:
@@ -176,62 +280,15 @@ const specFiles = [
 
 		<!-- 5. Arcadia Editions -->
 		<section>
-			<h2>How do I know it works? Arcadia Editions</h2>
+			<h2>Arcadia Editions: see it for yourself</h2>
 			<div class="arcadia-intro">
 				<a href={arcadia}><img src={`${img}/arcadia-editions-logo.webp`} alt="Arcadia Editions logo" width="120" height="120" loading="lazy" /></a>
 				<p>
-					<a href={arcadia}>Arcadia Editions</a> is an open source fictional ecommerce that works as
+					<a href={arcadia}>Arcadia Editions</a> is an open source fictional e-commerce that works as
 					my laboratory, first for API governance and now for spec-driven development. I implemented
 					it (5 microservices or 1 monolith) using agentic loops, without resorting to Markdown specs.
 				</p>
 			</div>
-
-			<h3>I built Arcadia Editions using only the models as specs for the agents</h3>
-			<div class="numbers">
-				<table>
-					<thead>
-						<tr><th>file</th><th>LOC</th><th>NCLOC</th><th>tokens (est.)</th></tr>
-					</thead>
-					<tbody>
-						{specFiles.map((f) => (
-							<tr>
-								<td class:list={['f', { zfl: f.zfl }]}>{f.file}</td>
-								<td>{f.loc}</td>
-								<td>{f.ncloc}</td>
-								<td>{f.tokens}</td>
-							</tr>
-						))}
-					</tbody>
-					<tfoot>
-						<tr><td>total</td><td>1,454</td><td>1,017</td><td>~14k</td></tr>
-					</tfoot>
-				</table>
-				<ul class="targets" aria-label="Implementations built from the same models">
-					<li>
-						<b>Modular monolith</b>
-						<span>Spring Boot · Java</span><span>Spring Boot · Kotlin</span><span>Quarkus</span>
-					</li>
-					<li>
-						<b>Microservices</b>
-						<span class="svc">orders-checkout</span><span class="svc">catalog-inventory</span><span class="svc">payments-processing</span><span class="svc">fulfillment-shipping</span><span class="svc">notifications-consumer</span>
-					</li>
-				</ul>
-			</div>
-
-			<div class="ctx" role="img" aria-label="7 models (ZFL + ZDL) about 14k tokens, smart zone about 100k, 1M context window">
-				<div class="l-top"><span class="l-sys">▼ 7 models (ZFL + ZDL) ~14k</span></div>
-				<div class="bar">
-					<span class="sys" style="width:1.4%"></span>
-					<span class="smart" style="width:8.6%"></span>
-					<span class="in-bar">Opus 5.5</span>
-				</div>
-				<div class="legend">
-					<span class="l-smart">▲ smart zone ~100k</span>
-					<span class="l-all">1M context ▲</span>
-				</div>
-			</div>
-			<p>These seven files were the <strong>only</strong> spec for the implementation.</p>
-
 			<p class="try">
 				<strong>👷 Try it with your agent.</strong> Different scripts check out the repos you need, each with a
 				prompt to analyze a different aspect: <a href={tryIt}>analyze with agents</a>. Use them as they are, change
@@ -361,7 +418,7 @@ const specFiles = [
 			<p>
 				One YAML links every domain model and API in your organization. A Kotlin Multiplatform
 				library parses it, ZenWave Platform for VS Code visualizes it, and an EventCatalog can be
-				generated from it. A whole ecommerce fits in ~14k tokens, about 14% of a conservative smart
+				generated from it. A whole e-commerce fits in ~14k tokens, about 14% of a conservative smart
 				zone. These aren't verbose Markdown specs you have to search with RAG or grep: you could
 				talk to your whole architecture.
 			</p>
@@ -390,7 +447,7 @@ const specFiles = [
 					<a class="name" href="/about/">Ivan Garcia Sainz-Aja</a>
 					<p>
 						Agentic builder · AsyncAPI TSC member · Spring I/O speaker<br />
-						Author of <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
+						Building <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
 					</p>
 				</div>
 			</div>
@@ -480,6 +537,169 @@ const specFiles = [
 
 	h1 span {
 		display: block;
+		color: #00abc5;
+		text-wrap: balance;
+	}
+
+	section.intro {
+		padding-bottom: 4rem;
+		margin-bottom: 4rem;
+		border-bottom: 1px solid var(--gray-800);
+	}
+	.intro .lede {
+		font-size: var(--text-2xl);
+		line-height: 1.3;
+	}
+	@media (max-width: 40em) {
+		.intro .lede {
+			font-size: var(--text-xl);
+		}
+	}
+	.intro strong {
+		color: var(--gray-0);
+	}
+	.intro .hl {
+		color: #00abc5;
+	}
+	.intro strong.warn {
+		color: #c98a00;
+	}
+	:global(.theme-dark) .intro strong.warn {
+		color: #f5c84c;
+	}
+	.options {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.7rem;
+		margin: 1.2rem 0 1.6rem;
+	}
+	.bubble {
+		position: relative;
+		display: flex;
+		gap: 0.8rem;
+		align-items: center;
+		margin: 0;
+		padding: 0.7rem 1rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem 1rem 1rem 0.2rem;
+		background: var(--gray-900);
+	}
+	.bubble .ico {
+		font-size: 1.6rem;
+		line-height: 1;
+	}
+	.proposal {
+		margin: 3rem 0;
+	}
+	.proposal p {
+		margin: 0 0 0.8rem;
+	}
+	.proposal .lead {
+		margin-bottom: 0.4rem;
+		font-size: var(--text-lg);
+		line-height: 1.5;
+	}
+	.light-checks {
+		margin: 0 0 1.2rem;
+		padding: 0 0 0 1.2rem;
+		list-style: none;
+		font-size: var(--text-lg);
+		line-height: 1.5;
+	}
+	.light-checks li {
+		position: relative;
+		padding-left: 1.6rem;
+	}
+	.light-checks li::before {
+		content: '✓';
+		position: absolute;
+		left: 0.2rem;
+		color: #00abc5;
+		opacity: 0.7;
+	}
+	.proposal .dsl {
+		margin-bottom: 0;
+	}
+	.today {
+		padding: 1.6rem 1.8rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 0.75rem;
+	}
+	.today p {
+		margin: 0 0 0.8rem;
+	}
+	.today .today-label {
+		font-size: var(--text-lg);
+		font-weight: 700;
+		line-height: 1.5;
+		color: var(--gray-0);
+	}
+	.dsl {
+		display: grid;
+		gap: 0.7rem;
+		margin: 0 0 1.2rem;
+		padding: 0;
+		list-style: none;
+	}
+	.dsl li {
+		display: flex;
+		gap: 0.9rem;
+		align-items: center;
+		padding: 0.7rem 1rem;
+		border-radius: 1rem 1rem 1rem 0.2rem;
+		background: var(--gray-900);
+	}
+	.dsl .tag {
+		flex: none;
+		min-width: 3.6rem;
+		text-align: center;
+		font-size: var(--text-lg);
+		font-family: var(--font-mono, monospace);
+	}
+	.tag.zfl {
+		background: #fcd98f;
+	}
+	.tag.zdl {
+		background: #a5e8f2;
+	}
+	.today .numbers {
+		margin-bottom: 1.5rem;
+	}
+	.next {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem 2rem;
+		margin-top: 4rem;
+	}
+	.next > p {
+		flex: 1 1 22rem;
+		margin: 0;
+		font-size: var(--text-xl);
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--gray-0);
+		text-wrap: balance;
+	}
+	.intro .continue {
+		margin: 2rem 0 1rem;
+		color: #a8740a;
+	}
+	:global(.theme-dark) .intro .continue {
+		color: #f5dd9a;
+	}
+	.intro .options {
+		margin: 1.4rem 0 0;
+	}
+	.intro > p {
+		margin-bottom: 1.2rem;
+	}
+
+	.intro h2 span {
+		display: block;
+		margin-top: 0.3rem;
+		font-size: 0.8em;
 		color: #00abc5;
 		text-wrap: balance;
 	}
@@ -812,11 +1032,20 @@ const specFiles = [
 
 	.numbers td.f {
 		font-family: var(--font-mono, monospace);
-		color: #0b9fb5;
+		font-weight: 600;
+		color: #00788a;
 	}
 
 	.numbers td.f.zfl {
-		color: #d98a00;
+		color: #a85f00;
+	}
+
+	:global(.theme-dark) .numbers td.f {
+		color: #3fd0e6;
+	}
+
+	:global(.theme-dark) .numbers td.f.zfl {
+		color: #ffb340;
 	}
 
 	.numbers tfoot td {
@@ -849,6 +1078,7 @@ const specFiles = [
 	}
 
 	.targets span {
+		white-space: nowrap;
 		padding: 0.05rem 0.5rem;
 		border-radius: 999px;
 		border: 1px solid #00abc5;
