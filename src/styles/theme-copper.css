@@ -22,14 +22,14 @@
 	--accent-dark: #d06a33;
 	--accent-overlay: hsla(21, 77%, 60%, 0.3);
 	--accent-subtle-overlay: hsla(21, 66%, 44%, 0.12);
-	--accent-text-over: #101114;
+	--accent-text-over: #ffffff;
 	--link-color: var(--accent-regular);
 
 	--gradient-stop-1: var(--accent-regular);
 	--gradient-stop-2: var(--accent-regular);
 	--gradient-stop-3: var(--accent-dark);
 	--gradient-accent: linear-gradient(150deg, var(--accent-regular), var(--accent-regular));
-	--gradient-accent-orange: linear-gradient(150deg, #e78049, #e78049);
+	--gradient-accent-orange: linear-gradient(150deg, #c05d2c, #c05d2c);
 	--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 150%);
 	--gradient-stroke: linear-gradient(180deg, var(--gray-800), var(--gray-700));
 }
@@ -51,11 +51,11 @@
 
 	--accent-regular: #e78049;
 	--accent-dark: #f0955f;
-	--accent-text-over: #101114;
+	--accent-text-over: #ffffff;
 	--link-color: var(--accent-dark);
 
 	--gradient-stop-3: var(--accent-dark);
-	--gradient-accent-orange: linear-gradient(150deg, #e78049, #e78049);
+	--gradient-accent-orange: linear-gradient(150deg, #c05d2c, #c05d2c);
 	--gradient-subtle: linear-gradient(150deg, var(--gray-900) 19%, var(--gray-999) 81%);
 	--gradient-stroke: linear-gradient(180deg, var(--gray-700), var(--gray-800));
 }
