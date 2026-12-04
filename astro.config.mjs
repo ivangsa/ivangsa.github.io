@@ -47,6 +47,7 @@ export default defineConfig({
 	output: 'static',
 	integrations: [sitemap()],
 	redirects: {
+		'/ddd-as-code-sdd': '/agentic-engineering/',
 		'/articles/dm-sdd-domain-model-spec-driven-development': '/articles/ddd-as-code-sdd-domain-models-instead-of-markdown/',
 	},
 	markdown: {
