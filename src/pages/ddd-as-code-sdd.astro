@@ -49,7 +49,7 @@ const specFiles = [
 				<div>
 					<a class="name" href="/about/">Ivan Garcia Sainz-Aja</a>
 					<p>
-						Agentic builder · AsyncAPI TSC member · Spring I/O speaker<br />
+						Agentic builder · Java Tech Lead · AsyncAPI TSC member · Spring I/O speaker<br />
 						Building <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
 					</p>
 				</div>
@@ -148,7 +148,8 @@ const specFiles = [
 			</div>
 			<div class="next">
 				<p>
-					Want to bring this to your team or organization? Let's talk.
+					Looking to join a team as architect and builder.
+					<span class="sub">Building business software with agents, and helping other teams adopt DDD as Code.</span>
 				</p>
 				<CallToAction href={contact}>
 					Contact me
@@ -160,7 +161,7 @@ const specFiles = [
 
 		<!-- 1. Three pillars -->
 		<section>
-			<h2>Generating code becomes cheap. Design and verification is a bottleneck. Code quality is a problem.</h2>
+			<h2>Generating code becomes cheap. Design and verification are a bottleneck. Code quality is a problem.</h2>
 			<p>
 				When generating code becomes cheap, what remains are the three pillars of software
 				engineering:
@@ -446,13 +447,21 @@ const specFiles = [
 				<div>
 					<a class="name" href="/about/">Ivan Garcia Sainz-Aja</a>
 					<p>
-						Agentic builder · AsyncAPI TSC member · Spring I/O speaker<br />
+						Agentic builder · Java Tech Lead · AsyncAPI TSC member · Spring I/O speaker<br />
 						Building <a href={zenwave}>ZenWave SDK and ZenWave Platform</a>
 					</p>
 				</div>
 			</div>
-			<p class="cta-text">If your team is working on something like this, I'd like to hear about it.</p>
-			<a class="cta" href={contact}>✉ Write to me: ivangsa@gmail.com</a>
+			<div class="next">
+				<p>
+					Looking to join a team as architect and builder.
+					<span class="sub">Building business software with agents, and helping other teams adopt DDD as Code.</span>
+				</p>
+				<CallToAction href={contact}>
+					Contact me
+					<Icon icon="envelope" size="1.2em" />
+				</CallToAction>
+			</div>
 			<p class="links">
 				<a href={zenwave}>zenwave360.io</a> · <a href={arcadia}>Arcadia Editions</a> ·
 				<a href={slides}>Talk slides</a> · <a href={`${a}/three-pillars-of-agentic-engineering/`}>Articles</a> ·
@@ -681,6 +690,14 @@ const specFiles = [
 		line-height: 1.35;
 		color: var(--gray-0);
 		text-wrap: balance;
+	}
+	.next .sub {
+		display: block;
+		margin-top: 0.5rem;
+		font-size: var(--text-md);
+		font-weight: 400;
+		color: var(--gray-300);
+		text-wrap: pretty;
 	}
 	.intro .continue {
 		margin: 2rem 0 1rem;
@@ -1179,6 +1196,10 @@ const specFiles = [
 		flex-shrink: 0;
 		border-radius: 0.25rem;
 		box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+	}
+
+	.close .next {
+		margin-top: 2rem;
 	}
 
 	.close {
