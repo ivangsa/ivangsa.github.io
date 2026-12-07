@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import Pill from '../components/Pill.astro';
 import Skills from '../components/Skills.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { openToWork, openToWorkAsk } from '../data/open-to-work';
 
 const allArticles = (await getCollection('articles')).filter((article) => !article.data.draft);
 const hasArcadiaTag = (article: (typeof allArticles)[number]) =>
@@ -91,7 +92,7 @@ function getTalkImage(talk: (typeof talks)[number]) {
 			<header class="hero">
 				<Hero
     title="I am Iván García Sainz-Aja"
-    tagline="I am a programmer. I build tools to solve real problems."
+    tagline="I am a builder. I build tools to solve real problems."
     align="start"
 >
     <p class="intro">
@@ -138,6 +139,12 @@ function getTalkImage(talk: (typeof talks)[number]) {
 		</div>
 
 		<main class="wrapper stack gap-8 lg:gap-15">
+			{openToWork && (
+				<a class="open-to-work" href={openToWorkAsk.landing}>
+					<span class="otw-badge">Open to work</span>
+					<span class="otw-text">{openToWorkAsk.title} <strong>A proposal for agentic engineering &rarr;</strong></span>
+				</a>
+			)}
 			<section class="box arcadia-series stack gap-8">
 				<div class="arcadia-hero">
 					<img
@@ -368,6 +375,11 @@ function getTalkImage(talk: (typeof talks)[number]) {
 		gap: 2rem;
 	}
 
+	/* Mobile: the conference photo goes first, as on desktop. */
+	header.hero picture {
+		order: -1;
+	}
+
 	header.hero img {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
@@ -462,6 +474,39 @@ function getTalkImage(talk: (typeof talks)[number]) {
 		color: color-mix(in srgb, var(--gray-100) 90%, transparent);
 		font-style: italic;
 		font-weight: 600;
+	}
+
+	.open-to-work {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		padding: 1rem 1.5rem;
+		border: 1px solid var(--accent-regular);
+		border-radius: 0.75rem;
+		background: color-mix(in srgb, var(--accent-regular) 10%, var(--gray-999_40));
+		color: var(--gray-100);
+		text-decoration: none;
+	}
+
+	.open-to-work:hover strong {
+		color: var(--accent-dark);
+	}
+
+	.otw-badge {
+		padding: 0.15rem 0.6rem;
+		border-radius: 999px;
+		background: var(--accent-regular);
+		color: var(--accent-text-over);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.otw-text strong {
+		color: var(--accent-regular);
+		white-space: nowrap;
 	}
 
 	.box {

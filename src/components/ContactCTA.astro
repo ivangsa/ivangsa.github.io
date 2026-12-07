@@ -1,10 +1,18 @@
 ---
 import CallToAction from './CallToAction.astro';
 import Icon from './Icon.astro';
+import { openToWork, openToWorkAsk } from '../data/open-to-work';
 ---
 
 <aside>
-	<h2>Contact →</h2>
+	{openToWork ? (
+		<div class="ask">
+			<h2>{openToWorkAsk.title}</h2>
+			<p><a href={openToWorkAsk.landing}>When Code Is Cheap</a>: the approach I would bring to your team.</p>
+		</div>
+	) : (
+		<h2>Contact →</h2>
+	)}
 	<CallToAction href="mailto:ivangsa+web@gmail.com">
 		Send Me a Message
 		<Icon icon="paper-plane-tilt" size="1.2em" />
@@ -30,6 +38,16 @@ import Icon from './Icon.astro';
 		max-width: 15ch;
 	}
 
+	.ask h2 {
+		max-width: 24ch;
+	}
+
+	.ask p {
+		margin-top: 0.75rem;
+		text-align: center;
+		color: var(--gray-300);
+	}
+
 	@media (min-width: 50em) {
 		aside {
 			padding: 7.5rem;
@@ -40,6 +58,10 @@ import Icon from './Icon.astro';
 
 		h2 {
 			font-size: var(--text-3xl);
+			text-align: left;
+		}
+
+		.ask p {
 			text-align: left;
 		}
 	}

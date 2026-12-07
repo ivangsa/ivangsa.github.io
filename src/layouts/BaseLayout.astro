@@ -11,14 +11,15 @@ interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
 	canonical?: string | undefined;
+	noindex?: boolean | undefined;
 }
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, noindex } = Astro.props;
 ---
 
 <html lang="en">
 	<head>
-		<MainHead title={title} description={description} canonical={canonical} />
+		<MainHead title={title} description={description} canonical={canonical} noindex={noindex} />
 		<slot name="head" />
 		<script
 			data-goatcounter="https://ivangsa.goatcounter.com/count"

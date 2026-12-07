@@ -6,12 +6,14 @@ interface Props {
 	title?: string | undefined;
 	description?: string | undefined;
 	canonical?: string | undefined;
+	noindex?: boolean | undefined;
 }
 
 const {
 	title = 'Event Driven Architecture Expert | Ivan Garcia Sainz-Aja',
 	description = 'Designing, governing, and evolving event-driven systems, with a focus on Kafka ecosystems, domain modeling, and API-driven workflows.',
 	canonical,
+	noindex = false,
 } = Astro.props;
 const canonicalURL = canonical ? new URL(canonical) : new URL(Astro.url.pathname, Astro.site);
 ---
@@ -20,7 +22,7 @@ const canonicalURL = canonical ? new URL(canonical) : new URL(Astro.url.pathname
 <meta name="description" property="og:description" content={description} />
 <meta name="viewport" content="width=device-width" />
 <meta name="generator" content={Astro.generator} />
-<meta name="robots" content="index,follow" />
+<meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
 <meta property="og:title" content={title} />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonicalURL.toString()} />

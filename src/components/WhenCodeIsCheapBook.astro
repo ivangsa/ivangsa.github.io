@@ -1,0 +1,48 @@
+---
+/** The book block of the When Code Is Cheap landing: on top or at the bottom, see WhenCodeIsCheap.astro. */
+interface Props {
+	img: string;
+	articles: string;
+}
+const { img, articles } = Astro.props;
+---
+
+<h3>The book</h3>
+<div class="book">
+	<p>
+		<em>When Code Is Cheap: A field guide to agentic engineering, from domain models to
+		verified behaviour</em>. Everything on this page, the long version. Coming soon. The
+		articles behind it are <a href={`${articles}/three-pillars-of-agentic-engineering/`}>free today</a>.
+	</p>
+	<img src={`${img}/book-cover.webp`} alt="Book cover: When Code Is Cheap, a field guide to agentic engineering, from domain models to verified behaviour." width="200" height="300" loading="lazy" />
+</div>
+
+<style>
+	h3 {
+		font-size: var(--text-md);
+		color: var(--gray-0);
+		margin-top: 1.75rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.book {
+		display: flex;
+		gap: 1.25rem;
+		align-items: center;
+	}
+
+	.book img {
+		width: 160px;
+		height: auto;
+		flex-shrink: 0;
+		border-radius: 0.25rem;
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+	}
+
+	@media (max-width: 40em) {
+		.book {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>
