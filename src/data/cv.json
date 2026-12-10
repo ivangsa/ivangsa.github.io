@@ -15,10 +15,10 @@
     "image": "/profile-picture-cv-400.jpg",
     "location": "A Coruña, Spain",
     "summary": [
-      "I'm a Technical Leader and Architect specializing in event-driven architectures, API governance, domain-driven design, and API-first development. I design and build software from the Domain, around Kafka, AsyncAPI, OpenAPI, Java and Spring Boot.",
-      "More than twenty years building software, the last years as technical lead and architect at Inditex, Leroy Merlin and a major Spanish bank, where I led the governance model for event-driven APIs.",
-      "Today I build with coding agents favoring domain models over verbose markdown. With agents I build ZenWave Platform, an architectural world model, and Arcadia Editions, the ecommerce laboratory where I test spec-driven development end to end. I am writing a book about the method, When Code Is Cheap.",
-      "AsyncAPI TSC member and Ambassador. Speaker at Spring I/O and Codemotion. I mentor and I like building things other teams build on."
+      "I'm a hands-on Tech Lead and Architect who designs and builds software from the domain. My background is event-driven architectures and API-first development with Kafka, AsyncAPI, OpenAPI, Java and Spring Boot.",
+      "More than twenty years building software, the last ones as technical lead and architect in retail and banking, where I led the governance model for event-driven APIs at a major Spanish bank.",
+      "Today I build with coding agents, using structured domain models as specs instead of verbose markdown. I call the method DDD as Code + SDD. With it I build ZenWave Platform, the tooling that turns domain models into code, and Arcadia Editions, the ecommerce laboratory where I test spec-driven development end to end. I am writing a book about it, When Code Is Cheap.",
+      "AsyncAPI TSC member and Ambassador. Speaker at Spring I/O and Codemotion. I mentor, and I like building things other teams build on."
     ],
     "profiles": [
       {
