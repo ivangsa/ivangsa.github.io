@@ -5,16 +5,18 @@ interface Props {
 	articles: string;
 }
 const { img, articles } = Astro.props;
+const leanpub = 'https://leanpub.com/when-code-is-cheap';
 ---
 
 <h3>The book</h3>
 <div class="book">
 	<p>
-		<em>When Code Is Cheap: A field guide to agentic engineering, from domain models to
-		verified behaviour</em>. Everything on this page, the long version. Coming soon. The
-		articles behind it are <a href={`${articles}/three-pillars-of-agentic-engineering/`}>free today</a>.
+		<a href={leanpub}><em>When Code Is Cheap: A field guide to agentic engineering, from domain models to
+		verified behaviour</em></a>. Everything on this page, the long version. Early access on
+		<a href={leanpub}>Leanpub</a>. The articles behind it are
+		<a href={`${articles}/three-pillars-of-agentic-engineering/`}>free today</a>.
 	</p>
-	<img src={`${img}/book-cover.webp`} alt="Book cover: When Code Is Cheap, a field guide to agentic engineering, from domain models to verified behaviour." width="200" height="300" loading="lazy" />
+	<a href={leanpub}><img src={`${img}/book-cover.webp`} alt="Book cover: When Code Is Cheap, a field guide to agentic engineering, from domain models to verified behaviour." width="200" height="300" loading="lazy" /></a>
 </div>
 
 <style>
@@ -29,6 +31,11 @@ const { img, articles } = Astro.props;
 		display: flex;
 		gap: 1.25rem;
 		align-items: center;
+	}
+
+	.book > a {
+		flex-shrink: 0;
+		line-height: 0;
 	}
 
 	.book img {
