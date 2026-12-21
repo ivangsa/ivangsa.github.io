@@ -1,0 +1,17 @@
+# Lives in the `slides` branch of the blog repo. Redeploys the blog when the slides change.
+name: Redeploy blog with new slides
+
+on:
+  push:
+    branches: [slides]
+
+permissions:
+  actions: write
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
