@@ -1,0 +1,111 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Deck {
+	title: string;
+	subtitle?: string;
+	date: string;
+	href: string;
+}
+
+// Built decks come from the `slides` branch: deploy.yml unpacks it into public/slides.
+// Locally the folder is missing and only the talks below are listed.
+const manifest = 'public/slides/talks.json';
+const decks: Deck[] = existsSync(manifest)
+	? JSON.parse(readFileSync(manifest, 'utf-8')).map((deck: { slug: string; title: string; subtitle?: string; date?: string }) => ({
+			title: deck.title,
+			subtitle: deck.subtitle,
+			date: deck.date ?? '',
+			href: `/slides/${deck.slug}/`,
+		}))
+	: [];
+
+const talks: Deck[] = (await getCollection('talks'))
+	.filter((talk) => talk.data.slides && !talk.data.slides.startsWith('https://ivangsa.com/slides/'))
+	.map((talk) => ({
+		title: talk.data.title,
+		subtitle: talk.data.summary,
+		date: talk.data.date.toISOString().slice(0, 7),
+		href: talk.data.slides!,
+	}));
+
+const slides = [...decks, ...talks].sort((a, b) => b.date.localeCompare(a.date));
+
+function formatMonth(date: string) {
+	return new Date(`${date}-01T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+---
+
+<BaseLayout
+	title="Slides | Ivan Garcia Sainz-Aja"
+	description="Slides from my talks and videos on DDD as Code, agentic engineering, AsyncAPI and event-driven architecture."
+>
+	<main class="wrapper stack gap-8 list-page">
+		<h1>Slides</h1>
+		<ul class="items">
+			{
+				slides.map((deck) => (
+					<li>
+						<article class="item stack gap-2">
+							{deck.date && (
+								<p class="meta">
+									<time datetime={deck.date}>{formatMonth(deck.date)}</time>
+								</p>
+							)}
+							<h2>
+								<a href={deck.href}>{deck.title}</a>
+							</h2>
+							{deck.subtitle && <p>{deck.subtitle}</p>}
+						</article>
+					</li>
+				))
+			}
+		</ul>
+		<p>The videos are in <a href="/talks/">Talks</a>.</p>
+	</main>
+</BaseLayout>
+
+<style>
+	.list-page {
+		max-width: 64rem;
+		padding-bottom: 4rem;
+	}
+
+	h1 {
+		font-size: var(--text-3xl);
+	}
+
+	.items {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.item {
+		border: 1px solid var(--gray-800);
+		border-radius: 0.75rem;
+		padding: 1rem;
+		background: var(--gradient-subtle);
+	}
+
+	.meta {
+		font-size: var(--text-sm);
+		color: var(--gray-400);
+	}
+
+	h2 {
+		font-size: var(--text-xl);
+	}
+
+	h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	p {
+		color: var(--gray-300);
+	}
+</style>

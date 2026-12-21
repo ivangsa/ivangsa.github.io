@@ -1,5 +1,7 @@
 # build output
 dist/
+# decks from the `slides` branch, unpacked by deploy.yml
+public/slides/
 # generated types
 .astro/
 

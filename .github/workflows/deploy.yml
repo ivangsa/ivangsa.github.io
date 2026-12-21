@@ -31,6 +31,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The `slides` branch is generated from a private repo. Nothing from it is committed to main.
+      - name: Add the slides
+        run: |
+          git fetch --depth 1 origin slides
+          mkdir -p public/slides
+          git archive FETCH_HEAD:site | tar -x -C public/slides
+
       - name: Build with Astro
         uses: withastro/action@v4
         with:
