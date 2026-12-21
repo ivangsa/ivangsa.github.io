@@ -9,9 +9,10 @@ import { isAbsolute, join, resolve } from 'node:path';
  *
  * Resolution order:
  *   1. $CV_PRIVATE_PATH  (a file, or a directory containing cv.private.json)
- *   2. ../PersonalDocuments/docs/cv/cv.private.json
- *   3. ../PersonalDocuments.git/docs/cv/cv.private.json
- *   4. ./cv.private.json  (repo root, gitignored fallback)
+ *   2. ../PersonalDocuments/cv/cv.private.json
+ *   3. ../PersonalDocuments.git/cv/cv.private.json
+ *   4. the same two under docs/cv/, the layout before 2026-12
+ *   5. ./cv.private.json  (repo root, gitignored fallback)
  *
  * Some checkouts retain the `.git` suffix in the working-tree directory.
  */
@@ -30,6 +31,8 @@ export function privatePathCandidates() {
 		candidates.push(isDirectory ? join(target, FILENAME) : target);
 	}
 
+	candidates.push(resolve(repoRoot, '..', 'PersonalDocuments', 'cv', FILENAME));
+	candidates.push(resolve(repoRoot, '..', 'PersonalDocuments.git', 'cv', FILENAME));
 	candidates.push(resolve(repoRoot, '..', 'PersonalDocuments', 'docs', 'cv', FILENAME));
 	candidates.push(resolve(repoRoot, '..', 'PersonalDocuments.git', 'docs', 'cv', FILENAME));
 	candidates.push(join(repoRoot, FILENAME));
