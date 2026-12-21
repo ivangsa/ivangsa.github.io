@@ -28,7 +28,7 @@ const talks: Deck[] = (await getCollection('talks'))
 		title: talk.data.title,
 		subtitle: talk.data.summary,
 		date: talk.data.date.toISOString().slice(0, 7),
-		href: talk.data.slides!,
+		href: talk.data.slides!.replace(/\/?$/, '/'),
 	}));
 
 const slides = [...decks, ...talks].sort((a, b) => b.date.localeCompare(a.date));
@@ -49,15 +49,17 @@ function formatMonth(date: string) {
 				slides.map((deck) => (
 					<li>
 						<article class="item stack gap-2">
+							<iframe src={`${deck.href}?embedded=true`} title={`Slides: ${deck.title}`} loading="lazy" allowfullscreen />
 							{deck.date && (
 								<p class="meta">
 									<time datetime={deck.date}>{formatMonth(deck.date)}</time>
 								</p>
 							)}
-							<h2>
-								<a href={deck.href}>{deck.title}</a>
-							</h2>
+							<h2>{deck.title}</h2>
 							{deck.subtitle && <p>{deck.subtitle}</p>}
+							<a class="open" href={deck.href} target="_blank" rel="noopener">
+								Open in a new tab<span class="sr-only">: {deck.title}</span> ↗
+							</a>
 						</article>
 					</li>
 				))
@@ -81,10 +83,21 @@ function formatMonth(date: string) {
 		list-style: none;
 		padding: 0;
 		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
 		gap: 1rem;
 	}
 
+	iframe {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border: 1px solid var(--gray-800);
+		border-radius: 0.5rem;
+		background: #fff;
+		margin-bottom: 0.5rem;
+	}
+
 	.item {
+		height: 100%;
 		border: 1px solid var(--gray-800);
 		border-radius: 0.75rem;
 		padding: 1rem;
@@ -100,9 +113,8 @@ function formatMonth(date: string) {
 		font-size: var(--text-xl);
 	}
 
-	h2 a {
-		color: inherit;
-		text-decoration: none;
+	.open {
+		margin-top: auto;
 	}
 
 	p {
